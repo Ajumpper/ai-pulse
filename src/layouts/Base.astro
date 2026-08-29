@@ -1,0 +1,34 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "AI Pulse",
+  description = "Hourly AI news for filmmakers, creators, and studios.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="wrap site-header">
+      <a class="mark" href="/">AI Pulse</a>
+      <p class="tagline">Hourly AI for filmmakers, creators, and studios</p>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap site-footer">
+      <p>Researched by Grok. Written locally. Newest first.</p>
+    </footer>
+  </body>
+</html>

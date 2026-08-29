@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+function formatIst(d: Date) {
+  return new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(d);
+}
+---
+
+<Base title="AI Pulse">
+  <h1>Latest</h1>
+  {
+    posts.length === 0 ? (
+      <p class="empty">No posts yet.</p>
+    ) : (
+      <ol class="feed">
+        {posts.map((post) => (
+          <li>
+            <time datetime={post.data.date.toISOString()}>{formatIst(post.data.date)} IST</time>
+            <a href={`/posts/${post.id}`}>{post.data.title}</a>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</Base>

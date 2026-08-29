@@ -11,11 +11,12 @@ from ai_pulse.writer import ping_writer
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="ai-pulse",
-        description="Research AI news (Grok or fixtures) and write a briefing locally.",
+        description="Research AI news and publish an hourly Astro post.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("run", help="Fetch news and write today's briefing")
+    run = sub.add_parser("run", help="Fetch news and write an hourly post if there are 2+ new items")
+    run.add_argument("--no-push", action="store_true", help="Skip git commit and push")
     sub.add_parser("check-writer", help="Ping LM Studio and confirm the configured model")
 
     args = parser.parse_args(argv)
@@ -26,11 +27,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"LM Studio ok — {model} at {settings.lm_studio_base_url}")
         return 0
 
-    briefing = run_pulse(settings)
-    source = "fixture news items" if briefing.used_fixtures else "xAI Grok"
-    print(f"Headline: {briefing.headline}")
-    print(f"Items: {len(briefing.items)} ({source})")
-    print(f"Writer: {briefing.writer_model}")
+    post = run_pulse(settings, git=not args.no_push)
+    if not post.published:
+        return 0
+    source = "fixture news items" if post.used_fixtures else "xAI Grok"
+    print(f"Title: {post.title}")
+    print(f"Items: {len(post.items)} ({source})")
+    print(f"Writer: {post.writer_model}")
     return 0
 
 

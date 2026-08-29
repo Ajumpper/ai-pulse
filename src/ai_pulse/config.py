@@ -24,7 +24,11 @@ class Settings(BaseSettings):
     lm_studio_api_key: str = "lm-studio"
 
     fixture_path: Path = Field(default=ROOT / "fixtures" / "news_items.json")
-    output_dir: Path = Field(default=ROOT / "output")
+    posts_dir: Path = Field(default=ROOT / "src" / "content" / "posts")
+    seen_path: Path = Field(default=ROOT / "state" / "seen.json")
+    git_push: bool = True
+    min_new_items: int = 2
+    seen_ttl_hours: int = 48
 
     @property
     def has_xai_key(self) -> bool:
