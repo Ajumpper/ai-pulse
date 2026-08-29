@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Qwen3.8-27B lands as a laptop-class vision-language model",
+    "url": "https://qwen.ai/blog",
+    "source": "Qwen",
+    "summary": "Alibaba's Qwen team released Qwen3.8-27B, a dense 27B vision-language model aimed at laptops and local agents. It supports long context, tool calling, and adjustable reasoning effort.",
+    "published": "2026-08-14",
+    "why_it_matters": "A strong 27B local model changes who can run a private coding or research agent without a cloud bill."
+  },
+  {
+    "title": "LM Studio Bionic adds GLM-5.3-Flash with image input",
+    "url": "https://lmstudio.ai",
+    "source": "LM Studio",
+    "summary": "LM Studio's Bionic agent platform added Z.ai GLM-5.3-Flash, with multimodal input and a 1M-token context window, served from US hosts with zero data retention.",
+    "published": "2026-08-26",
+    "why_it_matters": "Local-first agent UIs are now pairing open weights with optional ZDR cloud models for heavier jobs."
+  },
+  {
+    "title": "xAI Grok 4.6 stays the default for Grok Build",
+    "url": "https://docs.x.ai/developers/grok-4-6",
+    "source": "xAI",
+    "summary": "Grok 4.6 is documented as SpaceXAI's frontier model for coding and agentic work, with native web search, X search, and a 500k context window on the Responses API.",
+    "published": "2026-08-01",
+    "why_it_matters": "Hybrid pipelines can let Grok gather live sources while a local model drafts the copy."
+  },
+  {
+    "title": "Grok Build is open source as xai-org/grok-build",
+    "url": "https://github.com/xai-org/grok-build",
+    "source": "GitHub",
+    "summary": "xAI published the Grok Build coding agent as Apache-licensed Rust source, including the TUI, tool runtime, and configuration for custom OpenAI-compatible endpoints.",
+    "published": "2026-07-16",
+    "why_it_matters": "Teams can inspect the harness and point it at local inference instead of treating the CLI as a black box."
+  },
+  {
+    "title": "Open-weight agent scores keep climbing on SWE-bench-style evals",
+    "url": "https://github.com/QwenLM/Qwen3.8",
+    "source": "QwenLM",
+    "summary": "Qwen3.8 materials highlight stronger agent execution and environment-feedback handling versus earlier Qwen3.5/3.6 dense models, with thinking enabled by default.",
+    "published": "2026-08-14",
+    "why_it_matters": "Briefing writers and coding agents can now run entirely on a workstation GPU without giving up tool use."
+  }
+]
