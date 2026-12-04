@@ -30,11 +30,11 @@ interface Props {
 const {
   id,
   source = id,
-  label = "Your email address",
-  button = "Subscribe",
+  label = "Email address",
+  button = "Subscribe free",
   trust = SITE.trust,
-  successTitle = "Subscribed",
-  successText = "You are on the list. The next briefing lands in your inbox tomorrow morning.",
+  successTitle = "You are subscribed.",
+  successText = "The next briefing lands in your inbox tomorrow morning.",
   withCity = false,
 } = Astro.props;
 
@@ -50,7 +50,7 @@ const demo = !action;
     data-subscribe
     data-demo={demo ? "" : undefined}
   >
-    <label class="subscribe__label label" for={`${id}-email`}>{label}</label>
+    <label class="subscribe__label meta" for={`${id}-email`}>{label}</label>
     <div class="subscribe__row">
       <input
         id={`${id}-email`}
@@ -69,16 +69,17 @@ const demo = !action;
     <input type="hidden" name="source" value={source} />
     {withCity && <input type="hidden" name="city" value="" />}
     <p class="subscribe__error" id={`${id}-error`} role="alert" data-error></p>
-    <p class="subscribe__trust" id={`${id}-trust`}>{trust}</p>
+    <p class="subscribe__trust meta" id={`${id}-trust`}>{trust}</p>
   </form>
 
   <div class="subscribe__done" role="status" tabindex="-1" data-done hidden>
-    <span class="stamp stamp--lg">{successTitle}</span>
+    <span class="tick" aria-hidden="true"></span>
     <p>
+      <strong>{successTitle}</strong>
       {successText}
       {
         demo && (
-          <span class="muted mono">
+          <span class="muted">
             <br />
             Demo mode: sign-ups are not connected yet, so your address was not saved.
           </span>

@@ -51,5 +51,5 @@ export function issueNo(n: number): string {
 }
 
 export function dateline(city: string, key: string, n: number): string {
-  return `${city.toUpperCase()} / ${datelineDate(key)} / ISSUE ${issueNo(n)}`;
+  return `${city} · ${datelineDate(key)} · Issue ${issueNo(n)}`;
 }

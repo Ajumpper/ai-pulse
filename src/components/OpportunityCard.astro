@@ -1,0 +1,39 @@
+---
+import type { Opportunity } from "../lib/opportunities";
+import { dateKey, shortDate } from "../lib/dates";
+
+interface Props {
+  opp: Opportunity;
+  hidden?: boolean;
+  level?: "h2" | "h3";
+}
+const { opp, hidden = false, level: H = "h3" } = Astro.props;
+const o = opp.data;
+const deadline = dateKey(o.deadline);
+const posted = dateKey(o.postedDate);
+const verb = o.type === "Event" || o.type === "Hackathon" ? "Date" : "Deadline";
+---
+
+<li class="opp" data-opp data-city={o.city} data-type={o.type} hidden={hidden}>
+  <p class="opp__top">
+    <span class="kicker">{o.type}</span>
+    <span class="meta">{o.city}</span>
+    <span class="badge" data-posted={posted} hidden>New</span>
+    {o.sample && <span class="badge badge--outline">Sample</span>}
+  </p>
+  <div>
+    <H>{o.title}</H>
+    <p class="opp__org">{o.org}</p>
+  </div>
+  <p class="opp__summary">{o.summary}</p>
+  <p class="opp__foot">
+    <span>
+      <span class="meta">{verb}</span>
+      <time datetime={deadline}>{` ${shortDate(deadline)} ${deadline.slice(0, 4)}`}</time>
+    </span>
+    <span class="badge badge--quiet" data-deadline={deadline} hidden></span>
+    <a href={o.url} rel="noopener">
+      View source<span class="visually-hidden">: {o.title}, {o.org}</span>
+    </a>
+  </p>
+</li>

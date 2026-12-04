@@ -12,14 +12,14 @@ import { SITE } from "../../lib/site";
 
 const W = 1200;
 const H = 630;
-const PAD = 72;
-const PAPER = "#F1ECDD";
-const INK = "#1C1B17";
-const STAMP = "#B3261E";
-const OLIVE = "#55603A";
+const PAD = 80;
+const BG = "#FAFAF8";
+const INK = "#111110";
+const ACCENT = "#C2281B";
+const MUTED = "#5E5D57";
 
 const fontDir = path.join(process.cwd(), "src", "assets", "og-fonts");
-const DISPLAY = { font: "Staatliches", fontfile: path.join(fontDir, "staatliches-400.ttf") };
+const SANS = { font: "IBM Plex Sans Bold", fontfile: path.join(fontDir, "plex-sans-700.ttf") };
 const MONO = { font: "IBM Plex Mono Medium", fontfile: path.join(fontDir, "plex-mono-500.ttf") };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -39,7 +39,7 @@ async function text(
       width,
       dpi: 72,
       rgba: true,
-      spacing: Math.round(size * 0.04),
+      spacing: Math.round(size * 0.08),
     },
   })
     .png()
@@ -52,35 +52,36 @@ function clip(s: string, max: number) {
 }
 
 async function render(issue?: Issue): Promise<Buffer> {
-  const line = issue ? dateline(issue.city, issue.date, issue.number) : "THE DAILY AI BRIEFING FOR INDIA";
-  const head = issue ? clip(issue.stories[0]?.headline ?? issue.title, 96) : SITE.promise;
+  const line = issue
+    ? dateline(issue.city, issue.date, issue.number).toUpperCase()
+    : "THE DAILY AI BRIEFING FOR INDIA";
+  const head = issue ? clip(issue.stories[0]?.headline ?? issue.title, 90) : SITE.promise;
 
-  const rules = Buffer.from(
+  const base = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-      <rect width="${W}" height="${H}" fill="${PAPER}"/>
-      <rect x="${PAD}" y="150" width="${W - 2 * PAD}" height="4" fill="${INK}"/>
-      <rect x="${PAD}" y="${H - 118}" width="${W - 2 * PAD}" height="1" fill="${INK}"/>
+      <rect width="${W}" height="${H}" fill="${BG}"/>
+      <rect width="${W}" height="12" fill="${ACCENT}"/>
     </svg>`,
   );
 
-  const brandAi = await text("AI", DISPLAY, 76, STAMP);
-  const brand = await text("FUTURENAMA", DISPLAY, 76, INK);
-  const meta = await text(line, MONO, 26, OLIVE);
-  const headline = await text(head.toUpperCase(), DISPLAY, head.length > 60 ? 68 : 84, INK);
+  const brandAi = await text("AI", SANS, 40, ACCENT);
+  const brand = await text("futurenama", SANS, 40, INK);
+  const meta = await text(line, MONO, 24, ACCENT);
+  const headline = await text(head, SANS, head.length > 60 ? 62 : 76, INK);
   const foot = await text(
-    issue ? "5 STORIES / WHY THEY MATTER / AI OPPORTUNITIES NEAR YOU" : SITE.subPromise.toUpperCase(),
-    MONO,
-    24,
-    INK,
+    issue ? "Five stories · Why they matter · AI opportunities near you" : SITE.subPromise,
+    SANS,
+    26,
+    MUTED,
   );
 
-  return sharp(rules)
+  return sharp(base)
     .composite([
-      { input: brandAi.data, left: PAD, top: 62 },
-      { input: brand.data, left: PAD + brandAi.width + 2, top: 62 },
-      { input: meta.data, left: PAD, top: 184 },
+      { input: brandAi.data, left: PAD, top: 72 },
+      { input: brand.data, left: PAD + brandAi.width, top: 72 },
+      { input: meta.data, left: PAD, top: 196 },
       { input: headline.data, left: PAD, top: 244 },
-      { input: foot.data, left: PAD, top: H - 86 },
+      { input: foot.data, left: PAD, top: H - 100 },
     ])
     .png({ compressionLevel: 9, palette: true })
     .toBuffer();

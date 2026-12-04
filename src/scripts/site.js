@@ -36,13 +36,13 @@ const daysBetween = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5
 function stampDates() {
   const today = istToday();
 
-  // "CLOSES IN 3 DAYS" on tickets. Computed here so a static build never goes stale.
+  // "Closes in 3 days" on opportunity cards. Computed here so a static build never goes stale.
   for (const el of $$("[data-deadline]")) {
     const left = daysBetween(el.dataset.deadline, today);
     if (left < 0) {
       el.textContent = "Closed";
-      el.classList.add("stamp--ink");
-      el.closest(".ticket")?.setAttribute("data-closed", "");
+      el.classList.add("badge--quiet");
+      el.closest(".opp")?.setAttribute("data-closed", "");
     } else if (left === 0) el.textContent = "Closes today";
     else if (left === 1) el.textContent = "Closes tomorrow";
     else if (left <= 7) el.textContent = `Closes in ${left} days`;
@@ -160,7 +160,7 @@ function initSubscribe(form) {
   const succeed = () => {
     form.hidden = true;
     done.hidden = false;
-    done.querySelector(".stamp")?.classList.add("stamp--press");
+    done.classList.add("is-in");
     done.focus();
   };
 

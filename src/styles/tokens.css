@@ -1,35 +1,40 @@
-/* AIfuturenama design tokens: "The Daily Dispatch".
+/* AIfuturenama design tokens. Modern media, light.
    Every colour, font, size and spacing value used on the site lives here.
    See DESIGN.md before adding or changing a token. */
 :root {
   color-scheme: light;
 
   /* Colour */
-  --paper: #f1ecdd; /* page background */
-  --paper-deep: #e8e1ce; /* inset panels: hero form, ticket stubs */
-  --ink: #1c1b17; /* text, heavy rules */
-  --olive: #55603a; /* secondary: tags, section labels, links on hover */
-  --stamp: #b3261e; /* the one accent: stamps, subscribe button, NEW marks */
-  --muted: #625d50; /* meta text (darkened from #6F6A5C for AA on paper) */
-  --line: #cfc8b4; /* hairlines */
+  --bg: #fafaf8; /* page background */
+  --surface: #ffffff; /* cards, inputs */
+  --fill: #eeede8; /* image-slot fallback, quiet panels */
+  --fill-mark: #d6d5cd; /* decorative numeral inside an empty image slot */
+  --ink: #111110; /* text, dark bands */
+  --muted: #5e5d57; /* meta text */
+  --placeholder: #5e5d57; /* input placeholder: inputs are always light */
+  --line: #e3e2dc; /* borders and dividers */
+  --accent: #c2281b; /* the one accent: buttons, kickers, active states */
+  --accent-deep: #9c1e13; /* accent hover */
+  --on-dark: #fafaf8; /* text on --ink */
+  --on-dark-muted: #b9b8b1; /* meta text on --ink */
+  --error: var(--accent);
 
-  /* Type families. The "Fallback" faces are metric-matched in Base.astro. */
-  --font-display: "Staatliches", "Staatliches Fallback", Impact, "Arial Narrow", sans-serif;
+  /* Type */
+  --font-sans: "IBM Plex Sans", "Plex Sans Fallback", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "Plex Mono Fallback", ui-monospace, Consolas, monospace;
-  --font-body: "IBM Plex Sans", "Plex Sans Fallback", system-ui, sans-serif;
 
-  /* Type scale */
-  --text-xs: 0.75rem; /* mono labels, tags */
-  --text-sm: 0.875rem; /* meta, captions */
+  --text-xs: 0.75rem; /* mono labels */
+  --text-sm: 0.875rem; /* meta, card body */
   --text-base: 1.0625rem; /* body */
-  --text-lg: 1.25rem; /* lede, story headlines on mobile */
-  --text-xl: 1.625rem; /* section titles */
-  --text-2xl: clamp(2rem, 6vw, 2.75rem); /* page titles */
-  --text-3xl: clamp(2.75rem, 11vw, 5.5rem); /* hero promise, wordmark */
-  --leading-tight: 1.05;
+  --text-lg: 1.25rem; /* lede, card titles */
+  --text-xl: 1.5rem; /* section titles */
+  --text-2xl: clamp(1.75rem, 4vw, 2.25rem); /* page titles, lead story */
+  --text-3xl: clamp(2.5rem, 7vw, 4rem); /* hero */
+  --leading-tight: 1.08;
   --leading-snug: 1.3;
   --leading-body: 1.6;
-  --tracking-label: 0.08em;
+  --tracking-tight: -0.025em; /* headings */
+  --tracking-label: 0.06em; /* mono caps */
 
   /* Space */
   --s1: 0.25rem;
@@ -42,15 +47,9 @@
   --s8: 4.5rem;
 
   /* Layout */
-  --measure: 38rem; /* comfortable reading width */
+  --measure: 42rem; /* reading width */
   --wrap: 76rem; /* 12-column grid max width */
   --gutter: clamp(1rem, 4vw, 2.5rem);
-  --col-gap: 1.5rem;
-
-  /* Rules and devices */
-  --rule: 1px solid var(--line);
-  --rule-ink: 1px solid var(--ink);
-  --rule-heavy: 3px solid var(--ink);
-  --stamp-tilt: -4deg;
-  --focus: 3px solid var(--ink);
+  --col-gap: 2rem;
+  --radius: 6px;
 }

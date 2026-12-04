@@ -11,9 +11,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font: 400 var(--text-base) / var(--leading-body) var(--font-body);
+  font: 400 var(--text-base) / var(--leading-body) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -45,9 +46,9 @@ fieldset {
 h1,
 h2,
 h3 {
-  font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 700;
   line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
 
@@ -59,13 +60,13 @@ a {
 }
 
 a:hover {
-  color: var(--olive);
-  text-decoration-thickness: 2px;
+  color: var(--accent);
 }
 
 :focus-visible {
-  outline: var(--focus);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
+  border-radius: 2px;
 }
 
 img {
@@ -87,7 +88,7 @@ select {
 
 ::selection {
   background: var(--ink);
-  color: var(--paper);
+  color: var(--on-dark);
 }
 
 .skip-link {
@@ -96,14 +97,15 @@ select {
   top: -6rem;
   z-index: 10;
   padding: var(--s3) var(--s4);
+  border-radius: var(--radius);
   background: var(--ink);
-  color: var(--paper);
-  font: 500 var(--text-sm) var(--font-mono);
+  color: var(--on-dark);
+  font-weight: 600;
 }
 
 .skip-link:focus {
   top: var(--s4);
-  color: var(--paper);
+  color: var(--on-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {

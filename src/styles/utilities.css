@@ -17,7 +17,7 @@
 
 .grid {
   display: grid;
-  gap: var(--s7) var(--col-gap);
+  gap: var(--s6) var(--col-gap);
 }
 
 .stack > * + * {
@@ -25,7 +25,7 @@
 }
 
 .stack-lg > * + * {
-  margin-top: var(--s6);
+  margin-top: var(--s7);
 }
 
 .section {
@@ -42,9 +42,6 @@
   .col-5 {
     grid-column: span 5;
   }
-  .col-6 {
-    grid-column: span 6;
-  }
   .col-7 {
     grid-column: span 7;
   }
@@ -60,49 +57,45 @@
 }
 
 /* Type */
-.display {
-  font-family: var(--font-display);
-  font-weight: 400;
+.title-hero {
+  font-size: var(--text-3xl);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.title-page {
+  font-size: var(--text-2xl);
   line-height: var(--leading-tight);
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
 }
 
-.mono {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+.lede {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--muted);
 }
 
-.label {
-  font: 500 var(--text-xs) / 1.4 var(--font-mono);
+/* Mono caps: "MUMBAI · SAT 29 AUG 2026 · ISSUE 001" */
+.meta {
+  font: 500 var(--text-xs) / 1.5 var(--font-mono);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Mono caps in the accent: category or source above a headline */
+.kicker {
+  font: 500 var(--text-xs) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .muted {
   color: var(--muted);
 }
 
-.olive {
-  color: var(--olive);
-}
-
-.lede {
-  font-size: var(--text-lg);
-  line-height: 1.5;
-}
-
-/* Rules */
-.rule-top {
-  border-top: var(--rule);
-}
-
-.rule-ink-top {
-  border-top: var(--rule-ink);
-}
-
-.rule-heavy-top {
-  border-top: var(--rule-heavy);
+.center {
+  text-align: center;
 }
 
 /* Accessibility */

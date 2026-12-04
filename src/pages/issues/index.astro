@@ -17,9 +17,10 @@ for (const issue of issues) {
   <div class="wrap section">
     <div class="measure-center stack-lg">
       <header class="stack">
-        <h1 class="page-title">The archive</h1>
+        <p class="kicker">Archive</p>
+        <h1 class="title-page">All issues</h1>
         <p class="lede">
-          {issues.length === 1 ? "One issue filed so far." : `${issues.length} issues filed so far.`} Newest first.
+          {issues.length === 1 ? "One issue so far." : `${issues.length} issues so far.`} Newest first.
         </p>
       </header>
       {
@@ -27,7 +28,7 @@ for (const issue of issues) {
           <section aria-labelledby={`m-${key}`}>
             <div class="section-head">
               <h2 id={`m-${key}`}>{monthLabel(`${key}-01`)}</h2>
-              <span class="label muted">
+              <span class="meta">
                 {list.length} {list.length === 1 ? "issue" : "issues"}
               </span>
             </div>

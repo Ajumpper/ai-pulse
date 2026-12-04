@@ -5,7 +5,7 @@ import { CITIES, DEFAULT_CITY } from "../lib/site";
 ---
 
 <label class="city">
-  <span>Your city</span>
+  <span>AI opportunities near</span>
   <select data-city-select autocomplete="off">
     {CITIES.map((c) => <option value={c} selected={c === DEFAULT_CITY}>{c}</option>)}
   </select>

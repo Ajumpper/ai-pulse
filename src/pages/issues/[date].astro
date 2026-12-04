@@ -2,12 +2,13 @@
 // One issue. Deliberately single-column with simple, linear markup:
 // this layout is the model for the email version.
 import Base from "../../layouts/Base.astro";
+import Cover from "../../components/Cover.astro";
 import StoryItem from "../../components/StoryItem.astro";
-import OpportunityTicket from "../../components/OpportunityTicket.astro";
+import OpportunityCard from "../../components/OpportunityCard.astro";
 import SubscribeBlock from "../../components/SubscribeBlock.astro";
 import { getIssues, storyId, type Issue } from "../../lib/issues";
 import { getOpportunities, forIssue } from "../../lib/opportunities";
-import { dateline, datelineDate, longDate, issueNo, shortDate } from "../../lib/dates";
+import { dateline, issueNo, shortDate } from "../../lib/dates";
 import { href } from "../../lib/site";
 
 export async function getStaticPaths() {
@@ -25,7 +26,6 @@ interface Props {
   next?: Issue;
 }
 const { issue, prev, next } = Astro.props;
-const line = dateline(issue.city, issue.date, issue.number);
 const opps = forIssue(await getOpportunities(), issue.date);
 ---
 
@@ -34,27 +34,25 @@ const opps = forIssue(await getOpportunities(), issue.date);
   description={issue.introText.slice(0, 200) || undefined}
   image={`/og/${issue.date}.png`}
   type="article"
-  dateline={line}
 >
   <article class="wrap section">
     <div class="measure-center stack-lg">
       <header class="stack">
-        <p>
-          <span class="stamp"><time datetime={issue.date}>{datelineDate(issue.date)}</time></span>
+        <p class="kicker">
+          <time datetime={issue.date}>{dateline(issue.city, issue.date, issue.number)}</time>
         </p>
-        <p class="dateline olive">{line}</p>
-        <h1 class="page-title">{issue.title}</h1>
+        <h1 class="title-page">{issue.title}</h1>
         {issue.intro.map((p) => <p class="lede" set:html={p} />)}
+        {issue.image && <Cover src={issue.image} eager />}
       </header>
 
       {
         issue.stories.length > 0 && (
           <section aria-labelledby="stories-h">
-            <div class="section-head">
-              <h2 id="stories-h">Top stories</h2>
-              <span class="label muted">{longDate(issue.date)}</span>
-            </div>
-            <ol class="stories" role="list">
+            <h2 id="stories-h" class="visually-hidden">
+              Top stories
+            </h2>
+            <ol role="list">
               {issue.stories.map((story, i) => (
                 <StoryItem story={story} n={i + 1} id={storyId(i)} />
               ))}
@@ -69,7 +67,7 @@ const opps = forIssue(await getOpportunities(), issue.date);
             <div class="section-head">
               <h2 id="more-h">Also today</h2>
             </div>
-            <ul class="stories" role="list">
+            <ul role="list">
               {issue.more.map((story) => (
                 <StoryItem story={story} />
               ))}
@@ -83,44 +81,44 @@ const opps = forIssue(await getOpportunities(), issue.date);
           <section aria-labelledby="opps-h">
             <div class="section-head">
               <h2 id="opps-h">{opps.postedThatDay ? "Opportunities filed today" : "Opportunities open now"}</h2>
-              <a href={href("/opportunities/")}>Full board by city</a>
+              <a class="link-more" href={href("/opportunities/")}>
+                Full board by city
+              </a>
             </div>
-            <ul class="tickets" role="list">
+            <ul class="opps" role="list">
               {opps.items.map((opp) => (
-                <OpportunityTicket opp={opp} />
+                <OpportunityCard opp={opp} />
               ))}
             </ul>
           </section>
         )
       }
+
+      <nav class="pager" aria-label="More issues">
+        {
+          prev && (
+            <a class="pager__prev" href={href(`/issues/${prev.date}/`)} rel="prev">
+              <span class="meta">Previous · {shortDate(prev.date)}</span>
+              <span>{prev.title}</span>
+            </a>
+          )
+        }
+        {
+          next ? (
+            <a class="pager__next" href={href(`/issues/${next.date}/`)} rel="next">
+              <span class="meta">Next · {shortDate(next.date)}</span>
+              <span>{next.title}</span>
+            </a>
+          ) : (
+            <a class="pager__next" href={href("/issues/")}>
+              <span class="meta">Archive</span>
+              <span>All issues</span>
+            </a>
+          )
+        }
+      </nav>
     </div>
   </article>
 
   <SubscribeBlock id="issue" heading="Get this in your inbox every morning" />
-
-  <nav class="wrap section" aria-label="More issues">
-    <div class="measure-center pager">
-      {
-        prev && (
-          <a class="pager__prev" href={href(`/issues/${prev.date}/`)} rel="prev">
-            <span class="label muted">Previous / {shortDate(prev.date)}</span>
-            <span>{prev.title}</span>
-          </a>
-        )
-      }
-      {
-        next ? (
-          <a class="pager__next" href={href(`/issues/${next.date}/`)} rel="next">
-            <span class="label muted">Next / {shortDate(next.date)}</span>
-            <span>{next.title}</span>
-          </a>
-        ) : (
-          <a class="pager__next" href={href("/issues/")}>
-            <span class="label muted">Archive</span>
-            <span>All issues</span>
-          </a>
-        )
-      }
-    </div>
-  </nav>
 </Base>

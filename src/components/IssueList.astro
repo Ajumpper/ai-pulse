@@ -1,26 +1,47 @@
 ---
+// Issues as cards (home) or compact rows (archive, 404).
+import Cover from "./Cover.astro";
 import type { Issue } from "../lib/issues";
 import { href } from "../lib/site";
 import { shortDate, issueNo } from "../lib/dates";
 
 interface Props {
   issues: Issue[];
+  as?: "cards" | "rows";
 }
-const { issues } = Astro.props;
+const { issues, as = "rows" } = Astro.props;
 ---
 
-<ol class="issue-list" role="list">
-  {
-    issues.map((issue) => (
-      <li>
-        <a href={href(`/issues/${issue.date}/`)}>
-          <span class="issue-list__date">
-            <time datetime={issue.date}>{shortDate(issue.date)}</time>
-            <b>No. {issueNo(issue.number)}</b>
-          </span>
-          <span class="issue-list__title">{issue.title}</span>
-        </a>
-      </li>
-    ))
-  }
-</ol>
+{
+  as === "cards" ? (
+    <ul class="issue-cards" role="list">
+      {issues.map((issue) => (
+        <li>
+          <article class="issue-card">
+            <Cover src={issue.image} mark={issueNo(issue.number)} />
+            <p class="meta">
+              <time datetime={issue.date}>{`${shortDate(issue.date)} ${issue.date.slice(0, 4)}`}</time>
+              {` · Issue ${issueNo(issue.number)}`}
+            </p>
+            <h3>
+              <a href={href(`/issues/${issue.date}/`)}>{issue.title}</a>
+            </h3>
+          </article>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ol class="issue-rows" role="list">
+      {issues.map((issue) => (
+        <li>
+          <a href={href(`/issues/${issue.date}/`)}>
+            <span class="meta">
+              <time datetime={issue.date}>{shortDate(issue.date)}</time> · {issueNo(issue.number)}
+            </span>
+            <strong>{issue.title}</strong>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )
+}

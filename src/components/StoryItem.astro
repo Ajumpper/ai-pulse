@@ -1,50 +1,107 @@
 ---
+import Cover from "./Cover.astro";
 import type { Story } from "../lib/issues";
 
 interface Props {
   story: Story;
   /** 1-based position. Omit for unnumbered "also today" stories. */
   n?: number;
-  /** Compact = headline, why it matters, source. Full adds the body. */
-  compact?: boolean;
-  /** Link the headline here (compact mode), e.g. to the issue page anchor. */
+  /**
+   * lead = big feature with image slot (home).
+   * row  = compact row with thumbnail (home, landing page).
+   * full = whole story (issue page; also the model for the email).
+   */
+  variant?: "lead" | "row" | "full";
+  /** Link the headline here (lead and row), e.g. the issue page anchor. */
   to?: string;
   id?: string;
-  level?: "h2" | "h3";
   /** False on the landing page: no links that lead away from subscribing. */
   links?: boolean;
 }
-const { story, n, compact = false, to, id, level: H = "h3", links = true } = Astro.props;
+const { story, n, variant = "full", to, id, links = true } = Astro.props;
 const no = n ? String(n).padStart(2, "0") : "";
+const source = story.sourceName || "Source";
 ---
 
-<li class:list={["story", { "story--compact": compact }]} id={id}>
-  <span class="story__no" aria-hidden="true">{no || "+"}</span>
-  <div class="story__body">
-    <H class="story__headline">
-      {no && <span class="visually-hidden">Story {n}: </span>}
-      {to ? <a href={to}>{story.headline}</a> : story.headline}
-    </H>
-    {!compact && story.summary.map((p) => <p set:html={p} />)}
-    {
-      story.why && (
-        <p class="story__why">
+{
+  variant === "lead" && (
+    <article class="story-lead" id={id}>
+      <Cover src={story.image} alt={story.imageAlt} mark={no} eager />
+      <p class="kicker">
+        {no} · {source}
+      </p>
+      <h3>{to ? <a href={to}>{story.headline}</a> : story.headline}</h3>
+      {story.why && (
+        <p class="why clamp-3">
+          <b>Why it matters: </b>
+          <span set:html={story.why} />
+        </p>
+      )}
+      {links && story.sourceUrl && (
+        <p>
+          <a class="link-more" href={story.sourceUrl} rel="noopener">
+            Read at {source}
+          </a>
+        </p>
+      )}
+    </article>
+  )
+}
+
+{
+  variant === "row" && (
+    <li id={id}>
+      <article class="story-row">
+        <Cover src={story.image} alt={story.imageAlt} mark={no} square />
+        <div class="story-row__body">
+          <p class="kicker">
+            {no && `${no} · `}
+            {links && story.sourceUrl ? (
+              <a href={story.sourceUrl} rel="noopener">
+                {source}
+              </a>
+            ) : (
+              source
+            )}
+          </p>
+          <h3>{to ? <a href={to}>{story.headline}</a> : story.headline}</h3>
+          {story.why && (
+            <p class="why clamp-2">
+              <b>Why it matters: </b>
+              <span set:html={story.why} />
+            </p>
+          )}
+        </div>
+      </article>
+    </li>
+  )
+}
+
+{
+  variant === "full" && (
+    <li class="story-full" id={id}>
+      <p class="kicker">
+        {no && `${no} · `}
+        {source}
+      </p>
+      <h3>{story.headline}</h3>
+      {story.image && <Cover src={story.image} alt={story.imageAlt} />}
+      {story.summary.map((p) => (
+        <p set:html={p} />
+      ))}
+      {story.why && (
+        <p class="why-box">
           <b>Why it matters</b>
           <span set:html={story.why} />
         </p>
-      )
-    }
-    {
-      story.sourceUrl && (
-        <p class="story__source">
-          Source:{" "}
-          {links ? (
-            <a href={story.sourceUrl} rel="noopener">{story.sourceName || "Link"}</a>
-          ) : (
-            story.sourceName
-          )}
+      )}
+      {story.sourceUrl && (
+        <p>
+          <a class="link-more" href={story.sourceUrl} rel="noopener">
+            Read at {source}
+          </a>
         </p>
-      )
-    }
-  </div>
-</li>
+      )}
+    </li>
+  )
+}

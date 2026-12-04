@@ -8,13 +8,14 @@ const show = Boolean(SITE.readerCount || SITE.proofLine);
 
 {
   show && (
-    <p class="proof">
+    <div class="proof">
       {SITE.readerCount && (
-        <>
-          <strong>{SITE.readerCount}</strong>readers every morning.{" "}
-        </>
+        <p>
+          <strong>{SITE.readerCount}</strong>
+          <span class="meta">daily readers</span>
+        </p>
       )}
-      {SITE.proofLine}
-    </p>
+      {SITE.proofLine && <p class="muted">{SITE.proofLine}</p>}
+    </div>
   )
 }

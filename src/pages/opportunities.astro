@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import OpportunityTicket from "../components/OpportunityTicket.astro";
+import OpportunityCard from "../components/OpportunityCard.astro";
 import SubscribeForm from "../components/SubscribeForm.astro";
 import SubscribeBlock from "../components/SubscribeBlock.astro";
 import { getOpportunities } from "../lib/opportunities";
@@ -30,22 +30,23 @@ const initial = opps.filter((o) => o.data.city === DEFAULT_CITY).length;
 
   <div class="wrap section" data-board>
     <header class="stack measure">
-      <h1 class="page-title">AI opportunities by city</h1>
+      <p class="kicker">Opportunities board</p>
+      <h1 class="title-page">AI opportunities by city</h1>
       <p class="lede">
-        Jobs, freelance work, grants, tenders, hackathons and events. Every ticket links to its original source.
+        Jobs, freelance work, grants, tenders, hackathons and events. Every listing links to its original source.
       </p>
       {
         hasSamples && (
-          <p class="mono muted">
-            Tickets stamped SAMPLE are placeholders that show the layout. They are not real listings.
+          <p class="muted" style="font-size:var(--text-sm)">
+            Listings marked SAMPLE are placeholders that show the layout. They are not real.
           </p>
         )
       }
     </header>
 
-    <form class="filters" style="margin-top:var(--s5)" aria-label="Filter opportunities">
+    <form class="filters" style="margin-top:var(--s6)" aria-label="Filter opportunities">
       <fieldset>
-        <legend class="label">City</legend>
+        <legend class="meta">City</legend>
         <div class="chips">
           {
             ["All", ...CITIES].map((c) => (
@@ -58,7 +59,7 @@ const initial = opps.filter((o) => o.data.city === DEFAULT_CITY).length;
         </div>
       </fieldset>
       <fieldset>
-        <legend class="label">Type</legend>
+        <legend class="meta">Type</legend>
         <div class="chips">
           {
             ["All", ...OPP_TYPES].map((t) => (
@@ -72,27 +73,26 @@ const initial = opps.filter((o) => o.data.city === DEFAULT_CITY).length;
       </fieldset>
     </form>
 
-    <p class="label muted" style="margin-block:var(--s4) var(--s5)" role="status" data-board-count>
+    <p class="meta" style="margin-block:var(--s5) var(--s4)" role="status" data-board-count>
       {initial === 0 ? `Nothing listed for ${DEFAULT_CITY}` : `${initial} ${initial === 1 ? "opportunity" : "opportunities"} in ${DEFAULT_CITY}`}
     </p>
 
-    <ul class="tickets tickets--board" role="list">
-      {opps.map((opp) => <OpportunityTicket opp={opp} level="h2" hidden={opp.data.city !== DEFAULT_CITY} />)}
+    <ul class="opps opps--grid" role="list">
+      {opps.map((opp) => <OpportunityCard opp={opp} level="h2" hidden={opp.data.city !== DEFAULT_CITY} />)}
     </ul>
 
     <div class="panel measure stack" data-board-empty hidden={initial > 0}>
-      <p><span class="stamp stamp--ink">Nothing filed yet</span></p>
       <h2>
         No <span data-empty-what>opportunities</span> for <span data-empty-where>{DEFAULT_CITY}</span> right now.
       </h2>
-      <p>Leave your email and you will hear from us the day something is listed there.</p>
+      <p class="muted">Leave your email and you will hear from us the day something is listed there.</p>
       <SubscribeForm
         id="notify"
         source="opportunities-empty"
         label="Tell me when there is"
         button="Tell me"
         trust="One email when something is listed. Unsubscribe anytime."
-        successTitle="Noted"
+        successTitle="Noted."
         successText="You will get an email when something is listed there."
         withCity
       />

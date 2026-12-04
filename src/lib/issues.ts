@@ -22,6 +22,9 @@ export interface Story {
   why: string;
   sourceName: string;
   sourceUrl: string;
+  /** Optional image URL. The design shows a plain block when it is missing. */
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface Issue {
@@ -36,6 +39,8 @@ export interface Issue {
   stories: Story[];
   more: Story[];
   posts: CollectionEntry<"posts">[];
+  /** Optional cover image for the whole issue. */
+  image?: string;
 }
 
 function escapeHtml(s: string): string {
@@ -63,6 +68,7 @@ export function plain(md: string): string {
 }
 
 const SOURCE_LINE = /^\[Source:\s*([^\]]+)\]\((https?:\/\/[^)\s]+)\)\.?$/i;
+const IMAGE_LINE = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
 const WHY_LINE = /^\*([^*]{3,80}):\*\s*([\s\S]+)$/;
 
 function parseBody(post: CollectionEntry<"posts">): { intro: string[]; stories: Story[] } {
@@ -86,7 +92,11 @@ function parseBody(post: CollectionEntry<"posts">): { intro: string[]; stories: 
     for (const p of paragraphs(rest.join("\n"))) {
       const source = p.match(SOURCE_LINE);
       const why = p.match(WHY_LINE);
-      if (source) {
+      const image = p.match(IMAGE_LINE);
+      if (image) {
+        story.imageAlt = image[1];
+        story.image = image[2];
+      } else if (source) {
         story.sourceName = source[1].trim();
         story.sourceUrl = source[2];
       } else if (why) {
@@ -119,6 +129,7 @@ function storiesOf(post: CollectionEntry<"posts">): { intro: string[]; stories: 
       why: s.why ? inline(s.why) : "",
       sourceName: s.source?.name ?? "",
       sourceUrl: s.source?.url ?? "",
+      image: s.image,
     })),
   };
 }
@@ -154,6 +165,7 @@ export async function getIssues(): Promise<Issue[]> {
       stories: all.slice(0, STORIES_PER_ISSUE),
       more: all.slice(STORIES_PER_ISSUE),
       posts: dayPosts,
+      image: dayPosts.find((p) => p.data.image)?.data.image ?? all.find((s) => s.image)?.image,
     };
   });
 

@@ -20,12 +20,14 @@ const posts = defineCollection({
     issue: z.number().int().positive().optional(),
     city: z.string().optional(),
     summary: z.string().optional(),
+    image: z.string().optional(),
     stories: z
       .array(
         z.object({
           headline: z.string(),
           summary: z.string().optional(),
           why: z.string().optional(),
+          image: z.string().optional(),
           source: z.object({ name: z.string(), url: z.string() }).optional(),
         }),
       )

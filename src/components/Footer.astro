@@ -13,13 +13,16 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about
     {
       !bare && (
         <div class="footer__grid">
-          <div class="stack">
-            <a class="wordmark" href={href("/")}>
+          <div>
+            <a class="logo" href={href("/")}>
               <b>AI</b>futurenama
             </a>
-            <p class="measure">{SITE.promise} {SITE.subPromise}</p>
+            <p class="muted measure" style="max-width:26rem">
+              {SITE.promise} {SITE.subPromise}
+            </p>
           </div>
           <nav aria-label="Read">
+            <p class="meta">Read</p>
             <ul role="list">
               <li><a href={href("/")}>Today's issue</a></li>
               <li><a href={href("/issues/")}>All issues</a></li>
@@ -28,7 +31,8 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about
               <li><a href={href("/rss.xml")}>RSS feed</a></li>
             </ul>
           </nav>
-          <nav aria-label="About">
+          <nav aria-label="Company">
+            <p class="meta">Company</p>
             <ul role="list">
               <li><a href={href("/about/")}>About</a></li>
               <li><a href={SITE.xUrl} rel="noopener">X ({SITE.xHandle})</a></li>
@@ -39,8 +43,8 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about
         </div>
       )
     }
-    <p class="footer__fine">
-      {SITE.name.toUpperCase()} / FILED FROM {SITE.filedFrom.toUpperCase()} / {SITE.trust}
+    <p class:list={["meta", { footer__fine: !bare }]}>
+      {SITE.name} · Filed from {SITE.filedFrom} · {SITE.trust}
     </p>
   </div>
 </footer>

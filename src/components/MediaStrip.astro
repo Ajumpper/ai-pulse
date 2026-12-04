@@ -1,6 +1,7 @@
 ---
 // "Watch and listen". Renders nothing at all while the media collection is empty.
 import { getCollection } from "astro:content";
+import Cover from "./Cover.astro";
 import { dateKey, shortDate } from "../lib/dates";
 
 const items = (await getCollection("media"))
@@ -19,14 +20,13 @@ const kind = { video: "Video", live: "X live", podcast: "Podcast" } as const;
         {items.map(({ data: m }) => (
           <li>
             <a class="media-item" href={m.url} rel="noopener">
-              {m.thumbnail && <img src={m.thumbnail} alt="" width="160" height="90" loading="lazy" />}
-              <span>
-                <span class="label olive">
-                  {kind[m.type]} / {shortDate(dateKey(m.date))}
-                </span>
-                <br />
+              <Cover src={m.thumbnail} mark={kind[m.type]} />
+              <p class="kicker">
+                {kind[m.type]} · {shortDate(dateKey(m.date))}
+              </p>
+              <p>
                 <strong>{m.title}</strong>
-              </span>
+              </p>
             </a>
           </li>
         ))}

@@ -15,12 +15,14 @@ const {
 } = Astro.props;
 ---
 
-<section class="subscribe-block section" aria-labelledby={`${id}-h`}>
+<section class="band-dark section" aria-labelledby={`${id}-h`}>
   <div class="wrap">
-    <div class="measure-center stack">
+    <div class="measure-center stack center">
       <h2 id={`${id}-h`}>{heading}</h2>
       <p class="lede">{text}</p>
-      <SubscribeForm id={id} />
+      <div style="max-width:32rem;margin-inline:auto;text-align:left">
+        <SubscribeForm id={id} />
+      </div>
     </div>
   </div>
 </section>

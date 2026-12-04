@@ -22,29 +22,27 @@ const issuePath = `/issues/${date}/`;
 
 <Base title={post.data.title} canonical={href(issuePath)} type="article" image={`/og/${date}.png`}>
   <article class="wrap section">
-    <div class="measure-center stack-lg">
-      <header class="stack">
-        <p class="label olive">
-          <time datetime={post.data.date.toISOString()}>{longDate(date)}</time>
-        </p>
-        <h1 class="page-title">{post.data.title}</h1>
-        <p><a class="more-link" href={href(issuePath)}>Read this day's full issue</a></p>
-      </header>
-      <div class="prose">
-        <Content />
-      </div>
+    <div class="measure-center prose">
+      <p class="kicker">
+        <time datetime={post.data.date.toISOString()}>{longDate(date)}</time>
+      </p>
+      <h1 class="title-page">{post.data.title}</h1>
+      <p><a class="link-more" href={href(issuePath)}>Read this day's full issue</a></p>
+      <Content />
       {
         post.data.sources.length > 0 && (
-          <section aria-labelledby="sources-h">
-            <div class="section-head"><h2 id="sources-h">Sources</h2></div>
-            <ul class="prose" style="padding-left:1.25rem">
+          <>
+            <h2>Sources</h2>
+            <ul>
               {post.data.sources.map((source) => (
                 <li>
-                  <a href={source.url} rel="noopener">{source.name}</a>
+                  <a href={source.url} rel="noopener">
+                    {source.name}
+                  </a>
                 </li>
               ))}
             </ul>
-          </section>
+          </>
         )
       }
     </div>
