@@ -4,7 +4,6 @@
  * Uses sharp, which Astro already ships, so there is no extra dependency.
  */
 import type { APIRoute, GetStaticPaths } from "astro";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 import sharp from "sharp";
 import { getIssues, type Issue } from "../../lib/issues";

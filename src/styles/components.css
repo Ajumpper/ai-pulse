@@ -355,6 +355,16 @@
   font-size: 1rem;
 }
 
+/* Lists (home, landing page) keep "Why it matters" to three lines.
+   The full text is on the issue page. */
+.story--compact .story__why span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
 /* ---------- Opportunity ticket ---------- */
 .tickets {
   display: grid;
@@ -674,4 +684,13 @@
   .footer__grid {
     grid-template-columns: 2fr 1fr 1fr;
   }
+}
+
+.subscribe input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.subscribe__done {
+  padding-left: var(--s2);
 }
