@@ -1,0 +1,46 @@
+---
+import { SITE, href } from "../lib/site";
+
+interface Props {
+  bare?: boolean;
+}
+const { bare = false } = Astro.props;
+const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about/#contact");
+---
+
+<footer class="footer">
+  <div class="wrap">
+    {
+      !bare && (
+        <div class="footer__grid">
+          <div class="stack">
+            <a class="wordmark" href={href("/")}>
+              <b>AI</b>futurenama
+            </a>
+            <p class="measure">{SITE.promise} {SITE.subPromise}</p>
+          </div>
+          <nav aria-label="Read">
+            <ul role="list">
+              <li><a href={href("/")}>Today's issue</a></li>
+              <li><a href={href("/issues/")}>All issues</a></li>
+              <li><a href={href("/opportunities/")}>Opportunities by city</a></li>
+              <li><a href={href("/newsletter/")}>Subscribe by email</a></li>
+              <li><a href={href("/rss.xml")}>RSS feed</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="About">
+            <ul role="list">
+              <li><a href={href("/about/")}>About</a></li>
+              <li><a href={SITE.xUrl} rel="noopener">X ({SITE.xHandle})</a></li>
+              <li><a href={contact}>Contact</a></li>
+              <li><a href={href("/about/#work")}>Workshops and consulting</a></li>
+            </ul>
+          </nav>
+        </div>
+      )
+    }
+    <p class="footer__fine">
+      {SITE.name.toUpperCase()} / FILED FROM {SITE.filedFrom.toUpperCase()} / {SITE.trust}
+    </p>
+  </div>
+</footer>

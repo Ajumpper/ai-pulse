@@ -1,0 +1,36 @@
+---
+// "Watch and listen". Renders nothing at all while the media collection is empty.
+import { getCollection } from "astro:content";
+import { dateKey, shortDate } from "../lib/dates";
+
+const items = (await getCollection("media"))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+const kind = { video: "Video", live: "X live", podcast: "Podcast" } as const;
+---
+
+{
+  items.length > 0 && (
+    <section class="section wrap" aria-labelledby="media-h">
+      <div class="section-head">
+        <h2 id="media-h">Watch and listen</h2>
+      </div>
+      <ul class="media-strip" role="list">
+        {items.map(({ data: m }) => (
+          <li>
+            <a class="media-item" href={m.url} rel="noopener">
+              {m.thumbnail && <img src={m.thumbnail} alt="" width="160" height="90" loading="lazy" />}
+              <span>
+                <span class="label olive">
+                  {kind[m.type]} / {shortDate(dateKey(m.date))}
+                </span>
+                <br />
+                <strong>{m.title}</strong>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

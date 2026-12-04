@@ -1,0 +1,89 @@
+---
+/**
+ * The one subscribe form used everywhere.
+ *
+ * Set PUBLIC_SUBSCRIBE_ACTION in .env to your email platform's form endpoint
+ * and the form posts there (field name: "email", plus "source" and, on the
+ * opportunities board, "city").
+ *
+ * DEMO MODE: while PUBLIC_SUBSCRIBE_ACTION is empty the form posts nowhere.
+ * It validates, then shows the success state with a visible "demo" note so
+ * nobody believes they have been subscribed. Behaviour lives in
+ * src/scripts/site.js (initSubscribe).
+ */
+import { SITE } from "../lib/site";
+
+interface Props {
+  /** Unique per page: used for label and error ids. */
+  id: string;
+  /** Where the signup came from, sent as the "source" field. */
+  source?: string;
+  label?: string;
+  button?: string;
+  trust?: string;
+  successTitle?: string;
+  successText?: string;
+  /** Adds a hidden "city" field (filled in by the opportunities board). */
+  withCity?: boolean;
+}
+
+const {
+  id,
+  source = id,
+  label = "Your email address",
+  button = "Subscribe",
+  trust = SITE.trust,
+  successTitle = "Subscribed",
+  successText = "You are on the list. The next briefing lands in your inbox tomorrow morning.",
+  withCity = false,
+} = Astro.props;
+
+const action = (import.meta.env.PUBLIC_SUBSCRIBE_ACTION as string | undefined) || "";
+const demo = !action;
+---
+
+<div class="subscribe">
+  <form
+    action={action || undefined}
+    method="post"
+    novalidate
+    data-subscribe
+    data-demo={demo ? "" : undefined}
+  >
+    <label class="subscribe__label label" for={`${id}-email`}>{label}</label>
+    <div class="subscribe__row">
+      <input
+        id={`${id}-email`}
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="you@example.com"
+        required
+        aria-describedby={`${id}-error ${id}-trust`}
+      />
+      <button class="btn" type="submit">{button}</button>
+    </div>
+    <input type="hidden" name="source" value={source} />
+    {withCity && <input type="hidden" name="city" value="" />}
+    <p class="subscribe__error" id={`${id}-error`} role="alert" data-error></p>
+    <p class="subscribe__trust" id={`${id}-trust`}>{trust}</p>
+  </form>
+
+  <div class="subscribe__done" role="status" tabindex="-1" data-done hidden>
+    <span class="stamp stamp--lg">{successTitle}</span>
+    <p>
+      {successText}
+      {
+        demo && (
+          <span class="muted mono">
+            <br />
+            Demo mode: sign-ups are not connected yet, so your address was not saved.
+          </span>
+        )
+      }
+    </p>
+  </div>
+</div>

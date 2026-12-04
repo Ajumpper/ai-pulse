@@ -1,0 +1,50 @@
+---
+import type { Story } from "../lib/issues";
+
+interface Props {
+  story: Story;
+  /** 1-based position. Omit for unnumbered "also today" stories. */
+  n?: number;
+  /** Compact = headline, why it matters, source. Full adds the body. */
+  compact?: boolean;
+  /** Link the headline here (compact mode), e.g. to the issue page anchor. */
+  to?: string;
+  id?: string;
+  level?: "h2" | "h3";
+  /** False on the landing page: no links that lead away from subscribing. */
+  links?: boolean;
+}
+const { story, n, compact = false, to, id, level: H = "h3", links = true } = Astro.props;
+const no = n ? String(n).padStart(2, "0") : "";
+---
+
+<li class:list={["story", { "story--compact": compact }]} id={id}>
+  <span class="story__no" aria-hidden="true">{no || "+"}</span>
+  <div class="story__body">
+    <H class="story__headline">
+      {no && <span class="visually-hidden">Story {n}: </span>}
+      {to ? <a href={to}>{story.headline}</a> : story.headline}
+    </H>
+    {!compact && story.summary.map((p) => <p set:html={p} />)}
+    {
+      story.why && (
+        <p class="story__why">
+          <b>Why it matters</b>
+          <span set:html={story.why} />
+        </p>
+      )
+    }
+    {
+      story.sourceUrl && (
+        <p class="story__source">
+          Source:{" "}
+          {links ? (
+            <a href={story.sourceUrl} rel="noopener">{story.sourceName || "Link"}</a>
+          ) : (
+            story.sourceName
+          )}
+        </p>
+      )
+    }
+  </div>
+</li>

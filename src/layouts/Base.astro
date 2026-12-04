@@ -1,34 +1,101 @@
 ---
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/utilities.css";
+import "../styles/components.css";
+import Masthead from "../components/Masthead.astro";
+import Footer from "../components/Footer.astro";
+import { SITE, href, absolute } from "../lib/site";
+import { getLatestIssue } from "../lib/issues";
+import { dateline } from "../lib/dates";
+
 interface Props {
   title?: string;
   description?: string;
+  /** Path of the share image, e.g. "/og/2026-12-04.png". */
+  image?: string;
+  /** Canonical path when it differs from the current URL. */
+  canonical?: string;
+  type?: "website" | "article";
+  /** Dateline text. Defaults to the latest issue. */
+  dateline?: string;
+  /** Landing-page mode: no navigation and no outbound footer links. */
+  bare?: boolean;
+  noindex?: boolean;
 }
 
+const latest = await getLatestIssue();
 const {
-  title = "AI Pulse",
-  description = "Hourly AI news for filmmakers, creators, and studios.",
+  title,
+  description = SITE.description,
+  image = "/og/default.png",
+  canonical = Astro.url.pathname,
+  type = "website",
+  dateline: line = latest
+    ? dateline(latest.city, latest.date, latest.number)
+    : SITE.filedFrom.toUpperCase(),
+  bare = false,
+  noindex = false,
 } = Astro.props;
+
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: the daily AI briefing for India`;
+const canonicalUrl = new URL(canonical, Astro.site ?? Astro.url).href;
+const imageUrl = absolute(image, Astro.site);
+
+// Self-hosted fonts. font-display: swap, with metric-matched local fallbacks
+// so the swap does not move the layout.
+const face = (family: string, file: string, weight: number, style = "normal") =>
+  `@font-face{font-family:"${family}";src:url("${href(`/fonts/${file}`)}") format("woff2");font-weight:${weight};font-style:${style};font-display:swap}`;
+const fonts = [
+  face("Staatliches", "staatliches-400.woff2", 400),
+  face("IBM Plex Sans", "plex-sans-400.woff2", 400),
+  face("IBM Plex Sans", "plex-sans-400-italic.woff2", 400, "italic"),
+  face("IBM Plex Sans", "plex-sans-600.woff2", 600),
+  face("IBM Plex Mono", "plex-mono-400.woff2", 400),
+  face("IBM Plex Mono", "plex-mono-500.woff2", 500),
+  `@font-face{font-family:"Staatliches Fallback";src:local("Impact"),local("Arial Narrow Bold"),local("Roboto Condensed Bold");size-adjust:86%;ascent-override:104%;descent-override:26%;line-gap-override:0%}`,
+  `@font-face{font-family:"Plex Sans Fallback";src:local("Arial"),local("Roboto"),local("Helvetica");size-adjust:102%;ascent-override:100%;descent-override:27%;line-gap-override:0%}`,
+  `@font-face{font-family:"Plex Mono Fallback";src:local("Courier New"),local("Droid Sans Mono");size-adjust:100%;ascent-override:102%;descent-override:27%;line-gap-override:0%}`,
+].join("");
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <title>{title}</title>
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#F1ECDD" />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={SITE.xHandle} />
+
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} daily briefing`} href={href("/rss.xml")} />
+    <link rel="preload" as="font" type="font/woff2" href={href("/fonts/staatliches-400.woff2")} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={href("/fonts/plex-sans-400.woff2")} crossorigin />
+    <style is:inline set:html={fonts} />
+    <slot name="head" />
   </head>
   <body>
-    <header class="wrap site-header">
-      <a class="mark" href="/">AI Pulse</a>
-      <p class="tagline">Hourly AI for filmmakers, creators, and studios</p>
-    </header>
-    <main class="wrap">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Masthead dateline={line} bare={bare} />
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="wrap site-footer">
-      <p>Researched by Grok. Written locally. Newest first.</p>
-    </footer>
+    <Footer bare={bare} />
+    <script>
+      import "../scripts/site.js";
+    </script>
   </body>
 </html>

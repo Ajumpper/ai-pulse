@@ -1,0 +1,26 @@
+---
+// The closing subscribe band used before the footer and at the end of issues.
+import SubscribeForm from "./SubscribeForm.astro";
+import { SITE } from "../lib/site";
+
+interface Props {
+  id?: string;
+  heading?: string;
+  text?: string;
+}
+const {
+  id = "closing",
+  heading = "Tomorrow's briefing, in your inbox",
+  text = SITE.subPromise,
+} = Astro.props;
+---
+
+<section class="subscribe-block section" aria-labelledby={`${id}-h`}>
+  <div class="wrap">
+    <div class="measure-center stack">
+      <h2 id={`${id}-h`}>{heading}</h2>
+      <p class="lede">{text}</p>
+      <SubscribeForm id={id} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,126 @@
+---
+// One issue. Deliberately single-column with simple, linear markup:
+// this layout is the model for the email version.
+import Base from "../../layouts/Base.astro";
+import StoryItem from "../../components/StoryItem.astro";
+import OpportunityTicket from "../../components/OpportunityTicket.astro";
+import SubscribeBlock from "../../components/SubscribeBlock.astro";
+import { getIssues, storyId, type Issue } from "../../lib/issues";
+import { getOpportunities, forIssue } from "../../lib/opportunities";
+import { dateline, datelineDate, longDate, issueNo, shortDate } from "../../lib/dates";
+import { href } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const issues = await getIssues();
+  return issues.map((issue, i) => ({
+    params: { date: issue.date },
+    // issues are newest first, so "next" is the one before it in the array
+    props: { issue, next: issues[i - 1], prev: issues[i + 1] },
+  }));
+}
+
+interface Props {
+  issue: Issue;
+  prev?: Issue;
+  next?: Issue;
+}
+const { issue, prev, next } = Astro.props;
+const line = dateline(issue.city, issue.date, issue.number);
+const opps = forIssue(await getOpportunities(), issue.date);
+---
+
+<Base
+  title={`${issue.title} (Issue ${issueNo(issue.number)})`}
+  description={issue.introText.slice(0, 200) || undefined}
+  image={`/og/${issue.date}.png`}
+  type="article"
+  dateline={line}
+>
+  <article class="wrap section">
+    <div class="measure-center stack-lg">
+      <header class="stack">
+        <p>
+          <span class="stamp"><time datetime={issue.date}>{datelineDate(issue.date)}</time></span>
+        </p>
+        <p class="dateline olive">{line}</p>
+        <h1 class="page-title">{issue.title}</h1>
+        {issue.intro.map((p) => <p class="lede" set:html={p} />)}
+      </header>
+
+      {
+        issue.stories.length > 0 && (
+          <section aria-labelledby="stories-h">
+            <div class="section-head">
+              <h2 id="stories-h">Top stories</h2>
+              <span class="label muted">{longDate(issue.date)}</span>
+            </div>
+            <ol class="stories" role="list">
+              {issue.stories.map((story, i) => (
+                <StoryItem story={story} n={i + 1} id={storyId(i)} />
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      {
+        issue.more.length > 0 && (
+          <section aria-labelledby="more-h">
+            <div class="section-head">
+              <h2 id="more-h">Also today</h2>
+            </div>
+            <ul class="stories" role="list">
+              {issue.more.map((story) => (
+                <StoryItem story={story} />
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        opps.items.length > 0 && (
+          <section aria-labelledby="opps-h">
+            <div class="section-head">
+              <h2 id="opps-h">{opps.postedThatDay ? "Opportunities filed today" : "Opportunities open now"}</h2>
+              <a href={href("/opportunities/")}>Full board by city</a>
+            </div>
+            <ul class="tickets" role="list">
+              {opps.items.map((opp) => (
+                <OpportunityTicket opp={opp} />
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </article>
+
+  <SubscribeBlock id="issue" heading="Get this in your inbox every morning" />
+
+  <nav class="wrap section" aria-label="More issues">
+    <div class="measure-center pager">
+      {
+        prev && (
+          <a class="pager__prev" href={href(`/issues/${prev.date}/`)} rel="prev">
+            <span class="label muted">Previous / {shortDate(prev.date)}</span>
+            <span>{prev.title}</span>
+          </a>
+        )
+      }
+      {
+        next ? (
+          <a class="pager__next" href={href(`/issues/${next.date}/`)} rel="next">
+            <span class="label muted">Next / {shortDate(next.date)}</span>
+            <span>{next.title}</span>
+          </a>
+        ) : (
+          <a class="pager__next" href={href("/issues/")}>
+            <span class="label muted">Archive</span>
+            <span>All issues</span>
+          </a>
+        )
+      }
+    </div>
+  </nav>
+</Base>

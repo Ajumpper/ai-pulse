@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import OpportunityTicket from "../components/OpportunityTicket.astro";
+import SubscribeForm from "../components/SubscribeForm.astro";
+import SubscribeBlock from "../components/SubscribeBlock.astro";
+import { getOpportunities } from "../lib/opportunities";
+import { CITIES, OPP_TYPES, DEFAULT_CITY, href } from "../lib/site";
+
+const opps = await getOpportunities();
+const hasSamples = opps.some((o) => o.data.sample);
+// Server-render the default city; src/scripts/site.js takes over from there.
+const initial = opps.filter((o) => o.data.city === DEFAULT_CITY).length;
+---
+
+<Base
+  title="AI opportunities by city"
+  description="AI jobs, freelance work, grants, tenders, hackathons and events in Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Chennai and remote."
+>
+  <noscript slot="head">
+    <style>
+      [data-board] [data-opp][hidden] {
+        display: flex !important;
+      }
+      [data-board] .filters,
+      [data-board-count] {
+        display: none;
+      }
+    </style>
+  </noscript>
+
+  <div class="wrap section" data-board>
+    <header class="stack measure">
+      <h1 class="page-title">AI opportunities by city</h1>
+      <p class="lede">
+        Jobs, freelance work, grants, tenders, hackathons and events. Every ticket links to its original source.
+      </p>
+      {
+        hasSamples && (
+          <p class="mono muted">
+            Tickets stamped SAMPLE are placeholders that show the layout. They are not real listings.
+          </p>
+        )
+      }
+    </header>
+
+    <form class="filters" style="margin-top:var(--s5)" aria-label="Filter opportunities">
+      <fieldset>
+        <legend class="label">City</legend>
+        <div class="chips">
+          {
+            ["All", ...CITIES].map((c) => (
+              <label class="chip">
+                <input type="radio" name="city" value={c} checked={c === DEFAULT_CITY} />
+                <span>{c === "All" ? "All cities" : c}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="label">Type</legend>
+        <div class="chips">
+          {
+            ["All", ...OPP_TYPES].map((t) => (
+              <label class="chip">
+                <input type="radio" name="type" value={t} checked={t === "All"} />
+                <span>{t === "All" ? "All types" : t}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+    </form>
+
+    <p class="label muted" style="margin-block:var(--s4) var(--s5)" role="status" data-board-count>
+      {initial === 0 ? `Nothing listed for ${DEFAULT_CITY}` : `${initial} ${initial === 1 ? "opportunity" : "opportunities"} in ${DEFAULT_CITY}`}
+    </p>
+
+    <ul class="tickets tickets--board" role="list">
+      {opps.map((opp) => <OpportunityTicket opp={opp} level="h2" hidden={opp.data.city !== DEFAULT_CITY} />)}
+    </ul>
+
+    <div class="panel measure stack" data-board-empty hidden={initial > 0}>
+      <p><span class="stamp stamp--ink">Nothing filed yet</span></p>
+      <h2>
+        No <span data-empty-what>opportunities</span> for <span data-empty-where>{DEFAULT_CITY}</span> right now.
+      </h2>
+      <p>Leave your email and you will hear from us the day something is listed there.</p>
+      <SubscribeForm
+        id="notify"
+        source="opportunities-empty"
+        label="Tell me when there is"
+        button="Tell me"
+        trust="One email when something is listed. Unsubscribe anytime."
+        successTitle="Noted"
+        successText="You will get an email when something is listed there."
+        withCity
+      />
+    </div>
+
+    <p style="margin-top:var(--s6)">
+      Know of something that belongs here? <a href={href("/about/#submit")}>Submit an opportunity</a>.
+    </p>
+  </div>
+
+  <SubscribeBlock
+    id="opps-sub"
+    heading="New opportunities, every morning"
+    text="The daily briefing carries the newest listings for your city alongside the five stories."
+  />
+</Base>

@@ -1,0 +1,20 @@
+---
+// Social proof slot. Renders nothing until SITE.readerCount or SITE.proofLine
+// is filled in src/lib/site.ts with real figures. Never put invented numbers,
+// logos or testimonials here.
+import { SITE } from "../lib/site";
+const show = Boolean(SITE.readerCount || SITE.proofLine);
+---
+
+{
+  show && (
+    <p class="proof">
+      {SITE.readerCount && (
+        <>
+          <strong>{SITE.readerCount}</strong>readers every morning.{" "}
+        </>
+      )}
+      {SITE.proofLine}
+    </p>
+  )
+}

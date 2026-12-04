@@ -1,0 +1,63 @@
+---
+// Single-purpose landing page for ads and social posts.
+// Rule: nothing on this page leads away from subscribing. No nav, no footer
+// links, and the issue preview carries no outbound links.
+import Base from "../layouts/Base.astro";
+import SubscribeForm from "../components/SubscribeForm.astro";
+import StoryItem from "../components/StoryItem.astro";
+import Proof from "../components/Proof.astro";
+import { getLatestIssue } from "../lib/issues";
+import { dateline } from "../lib/dates";
+import { SITE } from "../lib/site";
+
+const issue = await getLatestIssue();
+---
+
+<Base title="The daily AI briefing, by email" description={SITE.description} bare>
+  <section class="wrap section" aria-labelledby="promise">
+    <div class="measure-center stack">
+      <h1 id="promise" class="display" style="font-size:var(--text-3xl)">{SITE.promise}</h1>
+      <p class="lede">{SITE.subPromise}</p>
+      <div class="panel">
+        <SubscribeForm id="landing" source="newsletter-landing" label="Get the daily briefing by email" />
+        <Proof />
+      </div>
+      <ul class="prose" style="padding-left:1.25rem">
+        <li>Five stories each morning, each with one line on why it matters.</li>
+        <li>Jobs, freelance work, grants, tenders, hackathons and events, sorted by Indian city.</li>
+        <li>Written to be read on a phone in under five minutes.</li>
+      </ul>
+    </div>
+  </section>
+
+  {
+    issue && issue.stories.length > 0 && (
+      <section class="wrap" aria-labelledby="preview-h">
+        <div class="measure-center">
+          <div class="section-head">
+            <h2 id="preview-h">What you will get</h2>
+            <span class="label muted">A real recent issue</span>
+          </div>
+          <div class="stack">
+            <p class="dateline olive">{dateline(issue.city, issue.date, issue.number)}</p>
+            <p class="lede">
+              <strong>{issue.title}</strong>
+            </p>
+            <ol class="stories" role="list">
+              {issue.stories.map((story, i) => (
+                <StoryItem story={story} n={i + 1} compact links={false} />
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="wrap section" aria-labelledby="again-h">
+    <div class="measure-center panel stack">
+      <h2 id="again-h" class="page-title">Start tomorrow morning</h2>
+      <SubscribeForm id="landing-2" source="newsletter-landing-bottom" />
+    </div>
+  </section>
+</Base>

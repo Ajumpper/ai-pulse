@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import IssueList from "../../components/IssueList.astro";
+import SubscribeBlock from "../../components/SubscribeBlock.astro";
+import { getIssues, type Issue } from "../../lib/issues";
+import { monthLabel } from "../../lib/dates";
+
+const issues = await getIssues();
+const months = new Map<string, Issue[]>();
+for (const issue of issues) {
+  const key = issue.date.slice(0, 7);
+  months.set(key, [...(months.get(key) ?? []), issue]);
+}
+---
+
+<Base title="All issues" description="Every AIfuturenama daily AI briefing, grouped by month.">
+  <div class="wrap section">
+    <div class="measure-center stack-lg">
+      <header class="stack">
+        <h1 class="page-title">The archive</h1>
+        <p class="lede">
+          {issues.length === 1 ? "One issue filed so far." : `${issues.length} issues filed so far.`} Newest first.
+        </p>
+      </header>
+      {
+        [...months.entries()].map(([key, list]) => (
+          <section aria-labelledby={`m-${key}`}>
+            <div class="section-head">
+              <h2 id={`m-${key}`}>{monthLabel(`${key}-01`)}</h2>
+              <span class="label muted">
+                {list.length} {list.length === 1 ? "issue" : "issues"}
+              </span>
+            </div>
+            <IssueList issues={list} />
+          </section>
+        ))
+      }
+      {issues.length === 0 && <p class="muted">The first issue has not been filed yet.</p>}
+    </div>
+  </div>
+  <SubscribeBlock heading="Do not rely on the archive" text="Get each issue the morning it is filed." />
+</Base>

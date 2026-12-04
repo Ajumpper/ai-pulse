@@ -1,38 +1,106 @@
 ---
-import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
+import SubscribeForm from "../components/SubscribeForm.astro";
+import SubscribeBlock from "../components/SubscribeBlock.astro";
+import StoryItem from "../components/StoryItem.astro";
+import OpportunityTicket from "../components/OpportunityTicket.astro";
+import MediaStrip from "../components/MediaStrip.astro";
+import IssueList from "../components/IssueList.astro";
+import Proof from "../components/Proof.astro";
+import { getIssues, storyId } from "../lib/issues";
+import { getOpportunities } from "../lib/opportunities";
+import { dateline } from "../lib/dates";
+import { SITE, DEFAULT_CITY, href } from "../lib/site";
 
-const posts = (await getCollection("posts")).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
+const issues = await getIssues();
+const today = issues[0];
+const recent = issues.slice(0, 7);
 
-function formatIst(d: Date) {
-  return new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata",
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(d);
-}
+// Server-render the default city so first paint is already right.
+// src/scripts/site.js re-applies this for the reader's stored city.
+const NEAR_LIMIT = 4;
+const opps = await getOpportunities();
+const local = opps.filter((o) => o.data.city === DEFAULT_CITY);
+const remote = opps.filter((o) => o.data.city === "Remote");
+const visible = new Set([...local, ...remote].slice(0, NEAR_LIMIT).map((o) => o.id));
 ---
 
-<Base title="AI Pulse">
-  <h1>Latest</h1>
-  {
-    posts.length === 0 ? (
-      <p class="empty">No posts yet.</p>
-    ) : (
-      <ol class="feed">
-        {posts.map((post) => (
-          <li>
-            <time datetime={post.data.date.toISOString()}>{formatIst(post.data.date)} IST</time>
-            <a href={`/posts/${post.id}`}>{post.data.title}</a>
-          </li>
-        ))}
-      </ol>
-    )
-  }
+<Base>
+  <section class="wrap section" aria-labelledby="promise">
+    <div class="grid" style="align-items:end">
+      <div class="col-7 stack">
+        <h1 id="promise" class="display" style="font-size:var(--text-3xl)">{SITE.promise}</h1>
+        <p class="lede measure">{SITE.subPromise}</p>
+      </div>
+      <div class="col-5">
+        <div class="panel">
+          <SubscribeForm id="hero" label="Get the daily briefing by email" />
+          <Proof />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="grid">
+      <section class="col-7" aria-labelledby="today-h">
+        <div class="section-head">
+          <h2 id="today-h">Today's issue</h2>
+          {today && <span class="stamp" data-issue-date={today.date}>Latest</span>}
+        </div>
+        {
+          today ? (
+            <div class="stack">
+              <p class="dateline olive">{dateline(today.city, today.date, today.number)}</p>
+              <ol class="stories" role="list">
+                {today.stories.map((story, i) => (
+                  <StoryItem
+                    story={story}
+                    n={i + 1}
+                    compact
+                    to={href(`/issues/${today.date}/#${storyId(i)}`)}
+                  />
+                ))}
+              </ol>
+              <p>
+                <a class="more-link" href={href(`/issues/${today.date}/`)}>Read the full issue</a>
+              </p>
+            </div>
+          ) : (
+            <p class="muted">The first issue has not been filed yet.</p>
+          )
+        }
+      </section>
+
+      <section class="col-5" aria-labelledby="near-h">
+        <div class="section-head">
+          <h2 id="near-h">
+            Near you: <span data-city-label>{DEFAULT_CITY}</span>
+          </h2>
+          <a href={href("/opportunities/")}>Full board</a>
+        </div>
+        <div class="stack" data-near data-limit={NEAR_LIMIT}>
+          <p class="muted" data-near-empty hidden={local.length > 0}>
+            Nothing listed in <span data-city-label>{DEFAULT_CITY}</span> yet. Here is what you can do from anywhere.
+          </p>
+          <ul class="tickets" role="list">
+            {opps.map((opp) => <OpportunityTicket opp={opp} hidden={!visible.has(opp.id)} />)}
+          </ul>
+          <p class="label muted">Jobs, freelance work, grants, tenders, hackathons and events.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <MediaStrip />
+
+  <section class="wrap section" aria-labelledby="recent-h">
+    <div class="section-head">
+      <h2 id="recent-h">Recent issues</h2>
+      <a href={href("/issues/")}>All issues</a>
+    </div>
+    <IssueList issues={recent} />
+  </section>
+
+  <SubscribeBlock />
 </Base>

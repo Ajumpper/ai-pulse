@@ -1,0 +1,106 @@
+---
+import Base from "../layouts/Base.astro";
+import SubscribeBlock from "../components/SubscribeBlock.astro";
+import { SITE, CITIES, OPP_TYPES } from "../lib/site";
+
+const contactHref = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : SITE.xUrl;
+const contactText = SITE.contactEmail || `${SITE.xHandle} on X`;
+---
+
+<Base
+  title="About"
+  description="Who runs AIfuturenama, how each day's stories are chosen and checked, and how to submit an AI opportunity."
+>
+  <article class="wrap section">
+    <div class="measure-center stack-lg">
+      <header class="stack">
+        <h1 class="page-title">About this dispatch</h1>
+        <p class="lede">
+          {SITE.name} is a daily AI briefing for people in India who work, freelance or study, and who want to stay
+          current without reading all day. It comes with a board of AI opportunities sorted by city.
+        </p>
+      </header>
+
+      <section aria-labelledby="who-h">
+        <div class="section-head"><h2 id="who-h">Who runs it</h2></div>
+        <div class="prose">
+          <p>{SITE.name} is an independent publication filed from {SITE.filedFrom}.</p>
+          <p class="panel">
+            <span class="stamp stamp--sample">Draft</span>
+            <br />
+            To be written by the editor: your name, one or two lines on your background, and why you started this.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="how-h">
+        <div class="section-head"><h2 id="how-h">How stories are chosen</h2></div>
+        <div class="prose">
+          <h3 class="label olive">Sources</h3>
+          <p>
+            Each briefing starts from a search of the last 48 hours of AI news. Primary sources come first: lab and
+            company announcements, research papers, product launches, funding news and policy documents. Every story
+            names its source and links to it, so you can read the original.
+          </p>
+          <h3 class="label olive">Checks</h3>
+          <p>
+            A story that already ran in the last 48 hours is not run again. A briefing is only published when there is
+            enough that is new. The text is drafted by an AI model that is only allowed to use the facts in the
+            gathered sources.
+          </p>
+          <h3 class="label olive">Human review</h3>
+          <p class="panel">
+            <span class="stamp stamp--sample">Draft</span>
+            <br />
+            To be confirmed by the editor: who reads each issue before it goes out, and what they check. This section
+            should describe the review that really happens.
+          </p>
+          <h3 class="label olive">Corrections</h3>
+          <p>
+            If something here is wrong, tell us at <a href={contactHref}>{contactText}</a>. Corrections are made on the
+            issue page.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="submit-h" id="submit">
+        <div class="section-head"><h2 id="submit-h">Submit an opportunity</h2></div>
+        <div class="prose">
+          <p>
+            Listings are free. Send the details to <a href={contactHref}>{contactText}</a> with:
+          </p>
+          <ul>
+            <li>Title and the organisation behind it</li>
+            <li>City: {CITIES.join(", ")}</li>
+            <li>Type: {OPP_TYPES.join(", ")}</li>
+            <li>Deadline or event date</li>
+            <li>A public link to the original listing</li>
+          </ul>
+          <p>
+            We only list opportunities with a public source link, and we do not list anything that asks applicants to
+            pay to apply.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="work-h" id="work">
+        <div class="section-head"><h2 id="work-h">Workshops and consulting</h2></div>
+        <div class="prose">
+          <p class="panel">
+            <span class="stamp stamp--sample">Draft</span>
+            <br />
+            To be written by the editor: what you offer, who it is for, and how to enquire.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="contact-h" id="contact">
+        <div class="section-head"><h2 id="contact-h">Contact</h2></div>
+        <p>
+          Reach us at <a href={contactHref}>{contactText}</a>.
+        </p>
+      </section>
+    </div>
+  </article>
+  <SubscribeBlock id="about-sub" />
+</Base>

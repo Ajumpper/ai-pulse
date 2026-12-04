@@ -1,0 +1,58 @@
+---
+import CitySelector from "./CitySelector.astro";
+import { SITE, href } from "../lib/site";
+
+interface Props {
+  dateline: string;
+  bare?: boolean;
+}
+const { dateline, bare = false } = Astro.props;
+
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
+const links = [
+  { label: "Today", to: "/", match: (p: string) => p === "/" },
+  { label: "Issues", to: "/issues/", match: (p: string) => p.startsWith("/issues") },
+  { label: "Opportunities", to: "/opportunities/", match: (p: string) => p.startsWith("/opportunities") },
+  { label: "About", to: "/about/", match: (p: string) => p.startsWith("/about") },
+];
+---
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead__top">
+      <p class="dateline">{dateline}</p>
+      {!bare && <CitySelector />}
+    </div>
+    <div class="masthead__brand">
+      {
+        bare ? (
+          <span class="wordmark">
+            <b>AI</b>futurenama
+          </span>
+        ) : (
+          <a class="wordmark" href={href("/")} aria-label={`${SITE.name} home`}>
+            <b>AI</b>futurenama
+          </a>
+        )
+      }
+    </div>
+    {
+      !bare && (
+        <nav class="nav" aria-label="Main">
+          <ul>
+            {links.map((l) => (
+              <li>
+                <a href={href(l.to)} aria-current={l.match(path) ? "page" : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            <li class="nav__cta">
+              <a href={href("/newsletter/")}>Subscribe</a>
+            </li>
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</header>

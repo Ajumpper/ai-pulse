@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import IssueList from "../components/IssueList.astro";
+import { getIssues } from "../lib/issues";
+import { href } from "../lib/site";
+
+const recent = (await getIssues()).slice(0, 3);
+---
+
+<Base title="Page not found" description="This page does not exist." noindex>
+  <div class="wrap section">
+    <div class="measure-center stack-lg">
+      <header class="stack">
+        <p><span class="stamp stamp--lg">Not filed</span></p>
+        <h1 class="display" style="font-size:var(--text-3xl)">404: no dispatch at this address</h1>
+        <p class="lede">The page you asked for was moved, or never reached the wire.</p>
+        <p>
+          <a class="btn" href={href("/")}>Read today's issue</a>
+        </p>
+        <p>
+          Or go to <a href={href("/issues/")}>all issues</a> or the
+          <a href={href("/opportunities/")}>opportunities board</a>.
+        </p>
+      </header>
+      {
+        recent.length > 0 && (
+          <section aria-labelledby="recent-h">
+            <div class="section-head"><h2 id="recent-h">Recent issues</h2></div>
+            <IssueList issues={recent} />
+          </section>
+        )
+      }
+    </div>
+  </div>
+</Base>
