@@ -1,11 +1,23 @@
 // Sitemap. Hand-written to avoid a dependency.
 import type { APIRoute } from "astro";
 import { getIssues } from "../lib/issues";
+import { getCourses, coursePath, lessonPath } from "../lib/learn";
 import { absolute } from "../lib/site";
 
 export const GET: APIRoute = async ({ site }) => {
   const issues = await getIssues();
-  const pages = ["/", "/newsletter/", "/issues/", "/opportunities/", "/movies/", "/movies/submit/", "/about/"];
+  const courses = await getCourses();
+  const pages = [
+    "/",
+    "/newsletter/",
+    "/issues/",
+    "/opportunities/",
+    "/movies/",
+    "/movies/submit/",
+    "/learn/",
+    ...courses.flatMap((c) => [coursePath(c), ...c.lessons.map(lessonPath)]),
+    "/about/",
+  ];
   const urls = [
     ...pages.map((p) => `<url><loc>${absolute(p, site)}</loc></url>`),
     ...issues.map(

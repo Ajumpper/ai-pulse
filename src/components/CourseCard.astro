@@ -1,0 +1,28 @@
+---
+// A course on the Learn page and the home page. The progress line is filled
+// in by initProgress in src/scripts/site.js from this browser's saved progress.
+import { courseMeta, coursePath, type Course } from "../lib/learn";
+import { href } from "../lib/site";
+
+interface Props {
+  course: Course;
+  level?: "h2" | "h3";
+}
+const { course, level: H = "h3" } = Astro.props;
+const c = course.entry.data;
+---
+
+<li class="card opp">
+  <p class="opp__top">
+    <span class="kicker">{c.topic}</span>
+    <span class="tag">{c.level}</span>
+    <span class="tag">Free</span>
+    {c.sample && <span class="tag tag--sample">Sample</span>}
+  </p>
+  <H><a href={href(coursePath(course))}>{c.title}</a></H>
+  <p class="opp__summary">{c.summary}</p>
+  <p class="opp__foot">
+    <span class="meta">{courseMeta(course)}</span>
+    <span class="tag tag--soon" data-course-progress={course.lessons.map((l) => l.id).join("|")} hidden></span>
+  </p>
+</li>

@@ -179,7 +179,57 @@ function initPlayer(box) {
   });
 }
 
+/* ---------- Course progress ----------
+   Which lessons are done is kept in this browser only (localStorage).
+   Nothing is sent anywhere. If storage is unavailable the buttons stay hidden. */
+function initProgress() {
+  const KEY = "aif-lessons-done";
+  let done;
+  try {
+    done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+  } catch {
+    return;
+  }
+
+  const paint = () => {
+    for (const el of $$("[data-lesson-id]")) {
+      const is = done.has(el.dataset.lessonId);
+      el.classList.toggle("is-done", is);
+      const text = el.querySelector("[data-done-text]");
+      if (text) text.hidden = !is;
+    }
+    for (const el of $$("[data-course-progress]")) {
+      const ids = el.dataset.courseProgress.split("|").filter(Boolean);
+      const n = ids.filter((id) => done.has(id)).length;
+      el.hidden = n === 0;
+      el.textContent = n === ids.length ? "Course done" : `${n} of ${ids.length} done`;
+    }
+    for (const btn of $$("[data-done-toggle]")) {
+      const is = done.has(btn.dataset.doneToggle);
+      btn.hidden = false;
+      btn.classList.toggle("is-done", is);
+      btn.setAttribute("aria-pressed", String(is));
+      btn.querySelector("[data-done-label]").textContent = is ? "Done" : "Mark as done";
+    }
+  };
+
+  for (const btn of $$("[data-done-toggle]")) {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.doneToggle;
+      if (!done.delete(id)) done.add(id);
+      try {
+        localStorage.setItem(KEY, JSON.stringify([...done]));
+      } catch {
+        // Storage is full or blocked: the tick still shows for this visit.
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 markDates();
+initProgress();
 $$("[data-filter]").forEach(initFilter);
 $$("form[data-form]").forEach(initForm);
 $$("[data-yt]").forEach(initPlayer);

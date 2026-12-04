@@ -101,9 +101,50 @@ Styles are in `src/styles/components.css`, utilities in
 | `/opportunities/` | Filter by type only: All, Jobs, Freelance, Grants, Hackathons, Filmmaking, Events |
 | `/movies/` | Featured film, all shorts newest first, filter by genre or tool |
 | `/movies/submit/` | Submit your film form |
+| `/learn/` | All free courses |
+| `/learn/[course]/` | Course overview and lesson list |
+| `/learn/[course]/[lesson]/` | One lesson: optional video, text, "Mark as done", next lesson |
 | `/about/`, `404` | |
 
-There is no city selector and nothing is stored in the browser.
+There is no city selector. The only thing stored in the browser is course
+progress (see "Courses").
+
+## Courses
+
+Everything in Learn is free: no sign-up, no payment, no gated lessons. Do not
+add prices, paywalls or "premium" labels.
+
+- A course is one JSON file in `src/content/courses/`. Its file name is its
+  URL: `ai-filmmaking.json` becomes `/learn/ai-filmmaking/`.
+
+  ```json
+  { "title": "", "summary": "", "topic": "Filmmaking",
+    "level": "Beginner | Intermediate | Advanced", "order": 1, "sample": false }
+  ```
+
+- Its lessons are markdown files in `src/content/lessons/<course>/`, e.g.
+  `src/content/lessons/ai-filmmaking/01-from-idea-to-shot-list.md`:
+
+  ```md
+  ---
+  title: "From idea to shot list"
+  order: 1
+  minutes: 10
+  summary: "One line shown in the lesson list."
+  youtubeId: "11 characters, optional"
+  videoCreator: "Required when the video is someone else's"
+  videoCreatorUrl: "https://youtube.com/@…"
+  ---
+  Lesson text in markdown.
+  ```
+
+- Videos use the same click-to-load player as AI Movies
+  (`VideoPlayer.astro`). Credit the creator with a link to their channel;
+  never download or re-host a video.
+- **Progress**: "Mark as done" saves lesson ids under the `aif-lessons-done`
+  key in `localStorage` (`initProgress` in `src/scripts/site.js`). It stays on
+  that device, nothing is sent anywhere, and there are no accounts. The pages
+  say so.
 
 ## Subscribe and submit forms
 

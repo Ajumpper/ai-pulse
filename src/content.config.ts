@@ -72,4 +72,37 @@ const films = defineCollection({
   }),
 });
 
-export const collections = { posts, opportunities, films };
+// Free courses. A course is one JSON file; its lessons are the markdown files
+// in src/content/lessons/<course id>/.
+const courses = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/courses" }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    topic: z.string(),
+    level: z.enum(["Beginner", "Intermediate", "Advanced"]).default("Beginner"),
+    order: z.number().default(0),
+    /** True for placeholder entries. Rendered with a SAMPLE tag. */
+    sample: z.boolean().default(false),
+  }),
+});
+
+const lessons = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/lessons" }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string().optional(),
+    /** Position in the course, starting at 1. */
+    order: z.number(),
+    /** Rough time to finish, in minutes. */
+    minutes: z.number().optional(),
+    /** Optional video: embedded by ID, never re-hosted. */
+    youtubeId: z.string().optional(),
+    /** Required with a video that is not ours: who made it and their channel. */
+    videoCreator: z.string().optional(),
+    videoCreatorUrl: z.string().url().optional(),
+    sample: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, opportunities, films, courses, lessons };

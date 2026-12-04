@@ -1,0 +1,113 @@
+---
+// One lesson: single column, optional video, text, "Mark as done", next lesson.
+import { render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import VideoPlayer from "../../../components/VideoPlayer.astro";
+import SubscribeBlock from "../../../components/SubscribeBlock.astro";
+import { getCourses, coursePath, lessonPath, lessonSlug, type Course, type Lesson } from "../../../lib/learn";
+import { href } from "../../../lib/site";
+
+export async function getStaticPaths() {
+  return (await getCourses()).flatMap((course) =>
+    course.lessons.map((lesson, i) => ({
+      params: { course: course.entry.id, lesson: lessonSlug(lesson) },
+      props: { course, lesson, n: i + 1, prev: course.lessons[i - 1], next: course.lessons[i + 1] },
+    })),
+  );
+}
+
+interface Props {
+  course: Course;
+  lesson: Lesson;
+  n: number;
+  prev?: Lesson;
+  next?: Lesson;
+}
+const { course, lesson, n, prev, next } = Astro.props;
+const l = lesson.data;
+const { Content } = await render(lesson);
+const hasVideo = !l.sample && /^[\w-]{11}$/.test(l.youtubeId ?? "");
+---
+
+<Base title={`${l.title} · ${course.entry.data.title}`} description={l.summary ?? course.entry.data.summary} type="article">
+  <article class="wrap section">
+    <div class="measure-center stack-lg">
+      <header class="stack">
+        <p class="kicker">
+          <a href={href(coursePath(course))}>{course.entry.data.title}</a>
+        </p>
+        <h1 class="title-page">{l.title}</h1>
+        <p class="meta">
+          Lesson {n} of {course.lessons.length}
+          {l.minutes && ` · ${l.minutes} min`}
+          {" · Free"}
+        </p>
+        {l.sample && <p><span class="tag tag--sample">Sample</span></p>}
+      </header>
+
+      {
+        hasVideo && (
+          <div class="stack">
+            <VideoPlayer youtubeId={l.youtubeId!} title={l.title} eager />
+            {l.videoCreator && (
+              <p class="film__credit">
+                Video by{" "}
+                {l.videoCreatorUrl ? (
+                  <a href={l.videoCreatorUrl} rel="noopener">
+                    {l.videoCreator}
+                  </a>
+                ) : (
+                  l.videoCreator
+                )}
+              </p>
+            )}
+          </div>
+        )
+      }
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <p class="lesson-done">
+        <button class="btn btn--ghost" type="button" aria-pressed="false" data-done-toggle={lesson.id} hidden>
+          <span class="lesson-row__check" aria-hidden="true"></span>
+          <span data-done-label>Mark as done</span>
+        </button>
+        {
+          next && (
+            <a class="btn" href={href(lessonPath(next))}>
+              Next lesson
+            </a>
+          )
+        }
+      </p>
+
+      <nav class="pager" aria-label="More lessons">
+        {
+          prev && (
+            <a href={href(lessonPath(prev))} rel="prev">
+              <span class="meta">Previous</span>
+              <span>{prev.data.title}</span>
+            </a>
+          )
+        }
+        {
+          next ? (
+            <a class="pager__next" href={href(lessonPath(next))} rel="next">
+              <span class="meta">Next</span>
+              <span>{next.data.title}</span>
+            </a>
+          ) : (
+            <a class="pager__next" href={href("/learn/")}>
+              <span class="meta">Course finished</span>
+              <span>All courses</span>
+            </a>
+          )
+        }
+      </nav>
+    </div>
+  </article>
+
+  <SubscribeBlock id="lesson-sub" heading="New lessons, in the daily briefing" />
+</Base>

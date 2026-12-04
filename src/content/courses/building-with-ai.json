@@ -1,0 +1,8 @@
+{
+  "sample": true,
+  "title": "Building with AI",
+  "topic": "Building",
+  "level": "Intermediate",
+  "summary": "For technical readers: call a model from code, give it tools and automate a task.",
+  "order": 4
+}

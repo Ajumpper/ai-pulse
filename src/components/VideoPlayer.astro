@@ -1,0 +1,29 @@
+---
+/**
+ * Lightweight YouTube player. Shows the thumbnail first; the iframe loads
+ * only when the visitor clicks, from youtube-nocookie.com (see initPlayer in
+ * src/scripts/site.js). Videos are embedded by ID and never downloaded,
+ * re-hosted or re-uploaded.
+ */
+interface Props {
+  youtubeId: string;
+  /** Used for the button label and the iframe title. */
+  title: string;
+  eager?: boolean;
+}
+const { youtubeId, title, eager = false } = Astro.props;
+---
+
+<div class="player" data-yt={youtubeId} data-title={title}>
+  <button type="button" aria-label={`Play ${title}`}>
+    <img
+      src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+      alt=""
+      width="480"
+      height="360"
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+    <span class="player__play" aria-hidden="true"></span>
+  </button>
+</div>

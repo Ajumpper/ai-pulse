@@ -1,0 +1,82 @@
+---
+import Base from "../../../layouts/Base.astro";
+import SubscribeBlock from "../../../components/SubscribeBlock.astro";
+import { getCourses, courseMeta, lessonPath, type Course } from "../../../lib/learn";
+import { href } from "../../../lib/site";
+
+export async function getStaticPaths() {
+  return (await getCourses()).map((course) => ({ params: { course: course.entry.id }, props: { course } }));
+}
+
+interface Props {
+  course: Course;
+}
+const { course } = Astro.props;
+const c = course.entry.data;
+const first = course.lessons[0];
+---
+
+<Base title={`${c.title}: free course`} description={c.summary}>
+  <article class="wrap section">
+    <div class="measure-center stack-lg">
+      <header class="stack">
+        <p class="kicker">
+          <a href={href("/learn/")}>Learn</a> · {c.topic}
+        </p>
+        <h1 class="title-page">{c.title}</h1>
+        <p class="lede">{c.summary}</p>
+        <p class="opp__top">
+          <span class="tag">{c.level}</span>
+          <span class="tag">Free</span>
+          <span class="tag">{courseMeta(course)}</span>
+          {c.sample && <span class="tag tag--sample">Sample</span>}
+        </p>
+        {
+          first && (
+            <p>
+              <a class="btn" href={href(lessonPath(first))}>
+                Start the course
+              </a>
+            </p>
+          )
+        }
+      </header>
+
+      <section aria-labelledby="lessons-h">
+        <div class="section-head">
+          <h2 id="lessons-h">Lessons</h2>
+          <span class="meta" data-course-progress={course.lessons.map((l) => l.id).join("|")} hidden></span>
+        </div>
+        {
+          course.lessons.length > 0 ? (
+            <ol class="lesson-rows" role="list">
+              {course.lessons.map((lesson, i) => (
+                <li data-lesson-id={lesson.id}>
+                  <a href={href(lessonPath(lesson))}>
+                    <span class="lesson-row__check" aria-hidden="true" />
+                    <span>
+                      <strong>
+                        {i + 1}. {lesson.data.title}
+                      </strong>
+                      {lesson.data.summary && <span class="muted">{lesson.data.summary}</span>}
+                    </span>
+                    <span class="meta">
+                      {lesson.data.minutes && `${lesson.data.minutes} min`}
+                      <span class="visually-hidden" data-done-text hidden>
+                        , done
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p class="muted">Lessons for this course have not been published yet.</p>
+          )
+        }
+      </section>
+    </div>
+  </article>
+
+  <SubscribeBlock id="course-sub" heading="New lessons, in the daily briefing" />
+</Base>

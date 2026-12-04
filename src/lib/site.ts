@@ -4,16 +4,16 @@ export const SITE = {
   /** As written in the logo. */
   name: "AI FUTURENAMA",
   promise: "Never miss what matters in AI.",
-  subPromise: "One briefing a day, plus AI opportunities and the best AI films.",
+  subPromise: "One briefing a day, plus AI opportunities, the best AI films and free courses.",
   description:
-    "Never miss what matters in AI. One briefing a day, plus AI opportunities (jobs, freelance work, grants, hackathons, filmmaking calls, events) and the best AI films.",
+    "Never miss what matters in AI. One briefing a day, plus AI opportunities (jobs, freelance work, grants, hackathons, filmmaking calls, events), the best AI films and free AI courses.",
   trust: "Free. One email a day. Unsubscribe anytime.",
   xHandle: "@AIfuturenama",
   xUrl: "https://x.com/AIfuturenama",
   /** Set PUBLIC_CONTACT_EMAIL to show a mailto link. Never hard-code one here. */
   contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined) || "",
-  /** Where "Learn AI filmmaking" points. Replace with a real page or URL when one exists. */
-  learnFilmmakingPath: "/about/#work",
+  /** Where "Learn AI filmmaking" points: the free course. */
+  learnFilmmakingPath: "/learn/ai-filmmaking/",
 
   /**
    * SOCIAL PROOF SLOT. Hidden while these are empty.

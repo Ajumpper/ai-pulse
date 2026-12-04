@@ -875,3 +875,95 @@
     grid-template-columns: 2fr 1fr 1fr;
   }
 }
+
+/* ---------- Learn: lessons and progress ---------- */
+.opp h2 a,
+.opp h3 a {
+  text-decoration: none;
+}
+
+.opp h2 a:hover,
+.opp h3 a:hover {
+  text-decoration: underline;
+}
+
+.lesson-rows li {
+  border-top: 1px solid var(--line);
+}
+
+.lesson-rows li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.lesson-rows a {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  gap: var(--s3);
+  align-items: start;
+  padding-block: var(--s4);
+  text-decoration: none;
+}
+
+.lesson-rows strong,
+.lesson-rows .muted {
+  display: block;
+}
+
+.lesson-rows .muted {
+  font-size: var(--text-sm);
+}
+
+.lesson-rows a:hover strong {
+  text-decoration: underline;
+}
+
+/* Empty circle; filled with a tick once the lesson is done. */
+.lesson-row__check {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+}
+
+.is-done .lesson-row__check {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.is-done .lesson-row__check::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 0.3rem;
+  height: 0.6rem;
+  border: solid var(--bg);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.btn .lesson-row__check {
+  margin-top: 0;
+}
+
+.btn--ghost:hover .lesson-row__check {
+  border-color: var(--bg);
+}
+
+.btn--ghost.is-done:hover .lesson-row__check {
+  background: var(--bg);
+}
+
+.btn--ghost.is-done:hover .lesson-row__check::after {
+  border-color: var(--ink);
+}
+
+.lesson-done {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}

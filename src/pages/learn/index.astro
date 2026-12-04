@@ -1,0 +1,51 @@
+---
+import Base from "../../layouts/Base.astro";
+import CourseCard from "../../components/CourseCard.astro";
+import SubscribeBlock from "../../components/SubscribeBlock.astro";
+import { getCourses } from "../../lib/learn";
+
+const courses = await getCourses();
+const hasSamples = courses.some((c) => c.entry.data.sample);
+---
+
+<Base
+  title="Learn AI, free"
+  description="Free AI courses: AI basics, AI for work and freelancing, AI filmmaking and building with AI. No sign-up, no payment."
+>
+  <div class="wrap section">
+    <header class="stack measure">
+      <p class="kicker">Learn</p>
+      <h1 class="title-page">Learn AI, free</h1>
+      <p class="lede">
+        Short courses you can finish in an evening. Every course and every lesson is free, with no sign-up.
+      </p>
+      {
+        hasSamples && (
+          <p class="muted" style="font-size:var(--text-sm)">
+            Courses tagged Sample are placeholders that show the layout. Their lessons are outlines only.
+          </p>
+        )
+      }
+    </header>
+
+    {
+      courses.length > 0 ? (
+        <ul class="cards cards--grid" role="list" style="margin-top:var(--s6)">
+          {courses.map((course) => (
+            <CourseCard course={course} level="h2" />
+          ))}
+        </ul>
+      ) : (
+        <p class="muted" style="margin-top:var(--s6)">
+          The first course has not been published yet.
+        </p>
+      )
+    }
+
+    <p class="muted" style="margin-top:var(--s6);font-size:var(--text-sm)">
+      Your progress is saved in this browser only. Nothing is sent to us, and it will not follow you to another device.
+    </p>
+  </div>
+
+  <SubscribeBlock id="learn-sub" heading="New lessons, in the daily briefing" />
+</Base>
