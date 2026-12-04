@@ -8,7 +8,7 @@ import OpportunityCard from "../../components/OpportunityCard.astro";
 import SubscribeBlock from "../../components/SubscribeBlock.astro";
 import { getIssues, storyId, type Issue } from "../../lib/issues";
 import { getOpportunities, forIssue } from "../../lib/opportunities";
-import { dateline, issueNo, shortDate } from "../../lib/dates";
+import { issueMeta, issueNo, shortDate } from "../../lib/dates";
 import { href } from "../../lib/site";
 
 export async function getStaticPaths() {
@@ -38,8 +38,8 @@ const opps = forIssue(await getOpportunities(), issue.date);
   <article class="wrap section">
     <div class="measure-center stack-lg">
       <header class="stack">
-        <p class="kicker">
-          <time datetime={issue.date}>{dateline(issue.city, issue.date, issue.number)}</time>
+        <p class="meta">
+          <time datetime={issue.date}>{issueMeta(issue.date, issue.number)}</time>
         </p>
         <h1 class="title-page">{issue.title}</h1>
         {issue.intro.map((p) => <p class="lede" set:html={p} />)}
@@ -80,12 +80,12 @@ const opps = forIssue(await getOpportunities(), issue.date);
         opps.items.length > 0 && (
           <section aria-labelledby="opps-h">
             <div class="section-head">
-              <h2 id="opps-h">{opps.postedThatDay ? "Opportunities filed today" : "Opportunities open now"}</h2>
+              <h2 id="opps-h">{opps.postedThatDay ? "Opportunities posted today" : "Opportunities open now"}</h2>
               <a class="link-more" href={href("/opportunities/")}>
-                Full board by city
+                All opportunities
               </a>
             </div>
-            <ul class="opps" role="list">
+            <ul class="cards" role="list">
               {opps.items.map((opp) => (
                 <OpportunityCard opp={opp} />
               ))}
@@ -97,7 +97,7 @@ const opps = forIssue(await getOpportunities(), issue.date);
       <nav class="pager" aria-label="More issues">
         {
           prev && (
-            <a class="pager__prev" href={href(`/issues/${prev.date}/`)} rel="prev">
+            <a href={href(`/issues/${prev.date}/`)} rel="prev">
               <span class="meta">Previous · {shortDate(prev.date)}</span>
               <span>{prev.title}</span>
             </a>

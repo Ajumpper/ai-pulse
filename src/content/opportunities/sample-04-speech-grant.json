@@ -2,10 +2,10 @@
   "sample": true,
   "title": "Research grant for Indian-language speech data",
   "org": "Sample Language Foundation",
-  "city": "Hyderabad",
+  "location": "Worldwide",
   "type": "Grant",
   "deadline": "2027-01-15",
-  "url": "https://example.com/sample-opportunity/sample-06-hyderabad-grant",
+  "url": "https://example.com/sample-opportunity/sample-04-speech-grant",
   "summary": "Grants for teams collecting and releasing open speech datasets.",
   "postedDate": "2026-11-25",
   "featured": false

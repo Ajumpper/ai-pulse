@@ -1,138 +1,167 @@
-# AIfuturenama design
+# AI FUTURENAMA design notes
 
-A modern media site on a light background: clean sans-serif headlines, image-led story layouts, card grids, one red
-accent. The structure follows forwardfuture.ai (hero that sells the newsletter, lead story plus side list, card
-sections per format, a closing subscribe band). The colours, type, logo and copy are our own.
+The front end of the portal: a daily AI briefing, an opportunities board and
+an AI films showcase. The main goal of every page is to get the visitor to
+subscribe.
 
-**Never:** dark mode by default, gradients, glassmorphism, glowing orbs, stock 3D art, emoji as icons, invented
-numbers, logos or testimonials.
+Astro, plain CSS, a small amount of vanilla JS. No UI framework, no Tailwind,
+no component library, no client framework. Ask before adding a dependency.
 
-## Where things live
+## Brand
 
-| What | File |
-| --- | --- |
-| Design tokens (the only place for raw colours, fonts, sizes) | `src/styles/tokens.css` |
-| Resets and element defaults | `src/styles/base.css` |
-| Utility classes | `src/styles/utilities.css` |
-| Component styles | `src/styles/components.css` |
-| Site copy, cities, opportunity types, links, social proof slot | `src/lib/site.ts` |
-| Posts to daily issues, story parsing | `src/lib/issues.ts` |
-| Client behaviour (city, filters, deadline badges, subscribe) | `src/scripts/site.js` |
-| Font files (woff2 for the site, ttf for share images) | `public/fonts/`, `src/assets/og-fonts/` |
+- The name is written **AI FUTURENAMA**.
+- Logo files live in `public/brand/`:
+  - `AIFUTURENAMA-logo-on-light.svg` on light surfaces
+  - `AIFUTURENAMA-logo-on-dark.svg` on dark surfaces
+  - `AIFUTURENAMA-icon.svg` for the favicon and app icons
+- Never recreate, recolour or stretch the logo. Use it through
+  `src/components/Brand.astro`, which sets only its height (`--logo-h`).
+- Clear space around the logo equals the capsule's height. `.logo` applies it
+  as padding, so do not put anything inside that padding.
+- The favicon and app icons are generated from the icon file at build time
+  (`src/pages/icons/[name].png.ts`). Share images composite the logo file as
+  is (`src/pages/og/[date].png.ts`).
 
-Rule: components use tokens. If you need a value that is not a token, add a token first.
+## Tokens
 
-## Colour
+All tokens are in `src/styles/tokens.css`. Do not write raw colours, font
+names or spacing values in components.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--bg` | `#FAFAF8` | Page background |
-| `--surface` | `#FFFFFF` | Cards, inputs, panels |
-| `--fill` | `#EEEDE8` | Empty image slots, tinted section band, "Why it matters" box |
-| `--fill-mark` | `#D6D5CD` | Decorative numeral inside an empty image slot (not text) |
-| `--ink` | `#111110` | Text, top bar, closing subscribe band |
-| `--muted` | `#5E5D57` | Meta text, ledes |
-| `--line` | `#E3E2DC` | Borders and dividers |
-| `--accent` | `#C2281B` | The one accent: buttons, kickers, active nav, NEW badges |
-| `--accent-deep` | `#9C1E13` | Button hover |
-| `--on-dark`, `--on-dark-muted` | `#FAFAF8`, `#B9B8B1` | Text on `--ink` |
-| `--accent-on-dark` | `#FF8F80` | Accent-coloured text on `--ink` (kickers, errors) |
-| `--fx-dot`, `--fx-hot` | `#A9A8A0`, `#FF6A57` | Hero particles, and particles near the pointer |
+| `--bg` | `#FFFFFF` | Page background |
+| `--ink` | `#14161D` | Headings, primary buttons |
+| `--text-2` | `#3D4150` | Body text |
+| `--muted` | `#5B6070` | Labels, secondary text |
+| `--line` | `#E6E7EC` | Hairline borders |
+| `--surface` | `#F6F6F9` | Quiet bands, image slots |
+| `--dark` | `#0B0B0F` | Dark bands (hero, AI Movies) |
+| `--dark-surface` | `#14141B` | Cards inside dark bands |
+| `--accent-text` | `#B0126F` | Kickers and small accents on light |
+| `--accent-text-on-dark` | `#FF8AD1` | The same accents inside dark bands |
+| `--brand-gradient` | `linear-gradient(90deg, #7C2CF5, #D61FB0 40%, #FF5E5E 70%, #FF9418)` | See "Gradient" |
 
-All text pairs meet WCAG AA. `.band-dark` re-maps `--muted` and `--error` so components work on the dark band
-without changes. Do not add a second accent.
+`--accent-text` does not pass AA on the dark surfaces, so `.band-dark` remaps
+it to `--accent-text-on-dark`. That token is an addition to the brand spec.
+
+Spacing is `--s1` to `--s8`. Radius is `--radius` (16px) for cards,
+`--radius-sm` for small media, `--pill` for buttons, inputs, tags and chips.
+
+### Gradient
+
+Use the gradient sparingly: the logo, the small switch inside the primary
+button, and thin accent bars (`.bar`, the top of the hero card, the active nav
+link). Never put text on the gradient outside the logo.
 
 ## Type
 
-| Token | Face | Use |
-| --- | --- | --- |
-| `--font-sans` | IBM Plex Sans 400/400i/600/700 | Headlines (700, tight tracking) and all reading text |
-| `--font-mono` | IBM Plex Mono 400/500 | Small caps labels only: `.meta` and `.kicker` |
-
-Fonts are self-hosted with `font-display: swap`. `Base.astro` declares metric-matched local fallbacks so the swap
-does not shift layout. Sizes run `--text-xs` to `--text-3xl`. Body is `--text-base` (17px) at line-height 1.6.
-
-## Layout
-
-- Mobile first, one column.
-- From 64rem: 12-column `.grid` inside `.wrap` (76rem max). Use `.col-4`, `.col-5`, `.col-7`, `.col-8`, `.col-12`.
-- Reading pages (issue, archive, about) stay single-column at `--measure` (42rem).
-- Corners use `--radius` (6px). Pills (badges, filter chips) are fully rounded. No shadows.
-- Tested at 360, 768 and 1280 px.
-
-## Utilities
-
-`.wrap` `.measure` `.measure-center` `.grid` `.col-*` `.stack` `.stack-lg` `.section` `.center`
-`.title-hero` `.title-page` `.lede` `.meta` `.kicker` `.muted` `.visually-hidden`
-
-## Patterns
-
-- **Top bar.** Dark strip with the city selector and a link to the board. Keeps opportunities visible on every page.
-- **Header.** Logo, four links, red Subscribe button. Sticky from 48rem.
-- **Logo.** `Logo.astro`: a red tile holding an "A" drawn as three linked nodes, then the wordmark with "AI" in
-  bold. The same mark is the favicon and sits on share images. Do not recolour or redraw it per page.
-- **Hero.** `Hero.astro`, on a dark band: kicker, promise, lede, subscribe form, trust line, then the social proof
-  slot. Behind the copy a canvas of drifting particles and binary glyphs links up and reacts to the pointer
-  (`src/scripts/hero-fx.js`). It is decorative: masked to stay faint behind the text, ignores clicks, pauses off
-  screen, and draws a single still frame under `prefers-reduced-motion`.
-- **Section head.** `.section-head`: title on the left, optional `.meta` line under it, `.link-more` on the right.
-- **Kicker + headline.** A red mono `.kicker` (number and source, or type) sits above every headline.
-- **Lead story + side list.** `StoryItem variant="lead"` in 7 columns, `variant="row"` items in 5.
-- **Image slot.** `Cover.astro`. Shows the image when there is one; otherwise a plain `--fill` block with a quiet
-  number. Never use stock or invented images to fill a slot.
-- **Opportunity card.** `OpportunityCard.astro`: type kicker, city, title, organisation, summary, then deadline,
-  a "Closes in N days" badge and the source link.
-- **Badges.** `.badge` (red, for NEW), `.badge--quiet` (deadline countdown), `.badge--outline` (SAMPLE, DRAFT).
-- **Dark band.** `.band-dark` is used for the hero and the closing subscribe block only.
-- **Motion.** Two things move: the hero canvas and the subscribe success message rising in. Both stop under
-  `prefers-reduced-motion`. Nothing else animates.
+- Headings and labels: Montserrat 600 and 700.
+- Body: Inter 400 to 600.
+- Both are self-hosted in `public/fonts/` and loaded with `font-display: swap`
+  and metric-matched fallbacks (declared in `src/layouts/Base.astro`) so the
+  swap does not shift the layout.
+- Labels (`.meta`, `.kicker`) are small caps-style uppercase in Montserrat.
 
 ## Components
 
-`Logo` `Hero` `Header` `Footer` `CitySelector` `SubscribeForm` `SubscribeBlock` `Proof` `Cover` `StoryItem` `OpportunityCard`
-`IssueList` `MediaStrip`, all in `src/components/`.
+Styles are in `src/styles/components.css`, utilities in
+`src/styles/utilities.css`.
 
-- **SubscribeForm** is the only form. It reads `PUBLIC_SUBSCRIBE_ACTION`. When that is empty it runs in demo mode:
-  nothing is sent, and the success message says so.
-- **Proof** renders nothing until `SITE.readerCount` or `SITE.proofLine` is set. Real figures only.
-- **MediaStrip** renders nothing while `src/content/media/` is empty.
-- **CitySelector** stores the choice in `localStorage` (`afn-city`), defaults to Mumbai, and never asks for location.
+- **Buttons**: `.btn` is `--ink` with white text, fully rounded. `.btn--ghost`
+  is the outline version. Inside `.band-dark` both flip to white.
+- **Switch**: `.switch` is the small gradient toggle from the logo. The
+  subscribe button reads "Switch me on"; on success the knob slides to "on"
+  (`.is-on` on the button), then the confirmation appears with `.switch--on`.
+- **Cards**: `.card` has a 16px radius and a hairline border. No shadows, no
+  stamps, no ticket shapes, no datelines.
+- **Tags**: `.tag` for location and tools, `.tag--new`, `.tag--soon`,
+  `.tag--sample` (dashed, marks placeholder data).
+- **Bands**: `.band-surface` (quiet grey) and `.band-dark` (remaps the colour
+  tokens, so components work unchanged inside it).
+- **Hero**: `Hero.astro`, a dark band with the subscribe form beside the
+  latest five stories. A decorative canvas of particles
+  (`src/scripts/hero-fx.js`) sits behind it: hidden from assistive tech, masked
+  to stay faint behind the copy, paused off screen, and still under
+  `prefers-reduced-motion`. The stories sit on an opaque card.
+- **Filters**: `TypeFilter.astro` renders radio chips. Any wrapper with
+  `data-filter` and items with `data-tags="A|B"` is filtered by
+  `initFilter` in `src/scripts/site.js`. A `?type=` (or `data-param`) query
+  pre-selects a chip, e.g. `/opportunities/?type=Filmmaking`.
+- **Film player**: `FilmPlayer.astro` shows the YouTube thumbnail and loads the
+  iframe only on click, from `youtube-nocookie.com`.
 
-## Content model
+## Pages
 
-- **Issues** are built from the existing `posts` collection: all posts on one IST date form one issue. The first
-  five stories are numbered; the rest appear under "Also today".
-- **Opportunities**: one JSON file each in `src/content/opportunities/`. Fields: `title`, `org`, `city`, `type`,
-  `deadline`, `url`, `summary`, `postedDate`, `featured`, plus `sample` (shows a SAMPLE badge).
-- **Media**: one JSON file each in `src/content/media/`. Fields: `title`, `type` (`video`, `live`, `podcast`),
-  `url`, `date`, `thumbnail` (optional).
+| Path | Notes |
+| --- | --- |
+| `/` | Header, hero (form beside today's five stories), Opportunities, AI Movies, second subscribe block, footer |
+| `/newsletter/` | Single purpose. No nav, no footer links, no links in the story preview |
+| `/issues/[date]/` | One column, simple markup: the model for the email |
+| `/issues/` | Archive by month |
+| `/opportunities/` | Filter by type only: All, Jobs, Freelance, Grants, Hackathons, Filmmaking, Events |
+| `/movies/` | Featured film, all shorts newest first, filter by genre or tool |
+| `/movies/submit/` | Submit your film form |
+| `/about/`, `404` | |
 
-### Images
+There is no city selector and nothing is stored in the browser.
 
-Image slots fill from, in order: a story's `image` in frontmatter, or a markdown image line
-(`![alt text](https://...)`) on its own paragraph inside that story's `##` section. The issue cover uses the post's
-`image`, otherwise the first story image. Landscape 16:9, at least 1280 px wide.
+## Subscribe and submit forms
 
-### Optional post frontmatter the portal already reads
+- `SubscribeForm.astro` is the only subscribe form. `/movies/submit/` uses the
+  same endpoint with `source=submit-film`.
+- Set `PUBLIC_SUBSCRIBE_ACTION` in `.env` to the email platform's form
+  endpoint. Fields sent: `email`, `source`, and `interest` from an empty filter
+  state; the film form sends `name`, `email`, `youtube`, `tools`, `source`.
+- **Demo mode**: while `PUBLIC_SUBSCRIBE_ACTION` is empty, forms post nowhere
+  and show the success state with a visible "Demo mode" note.
+- Social proof (`Proof.astro`) stays hidden until `SITE.readerCount` or
+  `SITE.proofLine` hold real figures. Never invent numbers, logos or
+  testimonials.
 
-The pipeline does not write these yet. When it does, the site uses them instead of parsing the markdown body.
+## Content
 
-```yaml
-issue: 41                 # issue number (otherwise counted from the first date)
-city: Mumbai              # dateline city (otherwise SITE.filedFrom)
-summary: "One paragraph"  # issue intro
-image: "https://..."      # issue cover
-stories:
-  - headline: "..."
-    summary: "..."
-    why: "One sentence on why it matters"
-    image: "https://..."
-    source: { name: "Reuters", url: "https://..." }
+### posts (written by the pipeline, format unchanged)
+
+All posts on one IST date form one issue. Stories are parsed from the markdown
+body. Optional frontmatter the portal reads when present: `issue`, `summary`,
+`image`, `stories[] { headline, summary, why, image, source { name, url } }`.
+
+### opportunities (`src/content/opportunities/*.json`)
+
+```json
+{
+  "title": "", "org": "",
+  "type": "Job | Freelance | Grant | Hackathon | Filmmaking | Event",
+  "location": "optional free text: Remote, Worldwide, Online or a place",
+  "deadline": "YYYY-MM-DD", "url": "https://…", "summary": "",
+  "postedDate": "YYYY-MM-DD", "featured": false, "sample": false
+}
 ```
 
-## Adding a page
+### films (`src/content/films/*.json`)
 
-1. Wrap it in `layouts/Base.astro` and pass `title` and `description`.
-2. Open with a `.kicker` and a `.title-page` heading; start each section with `.section-head`.
-3. Use existing components and utilities. No new colours, no new fonts, no inline hex values.
-4. Check it at 360, 768 and 1280 px, with the keyboard, and run `npm run build`.
+```json
+{
+  "title": "", "creator": "", "creatorUrl": "https://youtube.com/@…",
+  "youtubeId": "11 characters", "runtime": "6:12",
+  "tools": [""], "genre": "optional", "summary": "",
+  "addedDate": "YYYY-MM-DD", "featured": false, "sample": false
+}
+```
+
+Rules for films: always credit the creator with a link to their channel.
+Never download, re-host or re-upload a video; embed by ID only.
+
+Entries with `"sample": true` are placeholders. They carry a Sample tag, and
+sample films show a placeholder instead of a player. Delete them when real
+data arrives.
+
+## Accessibility and performance
+
+- Semantic HTML, one `h1` per page, a skip link, visible focus rings.
+- AA contrast for text on both light and dark surfaces.
+- Forms validate on submit with inline errors (`role="alert"`,
+  `aria-invalid`), and focus moves to the first error or the confirmation.
+- No render-blocking scripts: one deferred module, plus the hero canvas.
+- Pages stay under 100 KB excluding fonts.
+- Test at 360, 768 and 1280 wide.

@@ -1,65 +1,36 @@
 ---
 // Single-purpose landing page for ads and social posts.
 // Rule: nothing on this page leads away from subscribing. No nav, no footer
-// links, and the issue preview carries no outbound links.
+// links, and the issue preview in the hero carries no links.
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import SubscribeBlock from "../components/SubscribeBlock.astro";
-import StoryItem from "../components/StoryItem.astro";
-import { getLatestIssue } from "../lib/issues";
-import { dateline } from "../lib/dates";
 import { SITE } from "../lib/site";
 
-const issue = await getLatestIssue();
 const benefits = [
   ["Five stories a day", "The AI news that matters, each with one line on why it matters to you."],
-  ["Opportunities by city", "Jobs, freelance work, grants, tenders, hackathons and events across India."],
-  ["Under five minutes", "Written to be read on a phone, in the morning, before work starts."],
+  ["Opportunities", "Jobs, freelance work, grants, hackathons, filmmaking calls and events."],
+  ["AI films", "A film of the week and the best AI shorts, always credited to their makers."],
 ];
 ---
 
 <Base title="The daily AI briefing, by email" description={SITE.description} bare>
-  <Hero formId="landing" source="newsletter-landing" />
+  <Hero formId="landing" source="newsletter-landing" links={false} />
 
-  <section class="wrap section" aria-label="What you get">
-    <ul class="opps opps--grid" role="list">
+  <section class="wrap section" aria-labelledby="get-h">
+    <h2 id="get-h" class="visually-hidden">What you get</h2>
+    <ul class="cards cards--grid" role="list">
       {
         benefits.map(([title, text]) => (
-          <li class="opp">
-            <h2>{title}</h2>
+          <li class="card opp">
+            <span class="bar" />
+            <h3>{title}</h3>
             <p class="muted">{text}</p>
           </li>
         ))
       }
     </ul>
   </section>
-
-  {
-    issue && issue.stories.length > 0 && (
-      <section class="band-fill section" aria-labelledby="preview-h">
-        <div class="wrap">
-          <div class="measure-center">
-            <div class="section-head">
-              <div>
-                <h2 id="preview-h">A real recent issue</h2>
-                <p class="meta">{dateline(issue.city, issue.date, issue.number)}</p>
-              </div>
-            </div>
-            <div class="panel stack">
-              <p>
-                <strong>{issue.title}</strong>
-              </p>
-              <ol class="story-rows" role="list">
-                {issue.stories.map((story, i) => (
-                  <StoryItem story={story} n={i + 1} variant="row" links={false} />
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-    )
-  }
 
   <SubscribeBlock id="landing-2" heading="Start tomorrow morning" />
 </Base>

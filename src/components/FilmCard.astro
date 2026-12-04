@@ -1,0 +1,46 @@
+---
+// A film with its player, credit and tools. The creator is always credited
+// with a link to their channel.
+import FilmPlayer from "./FilmPlayer.astro";
+import type { Film } from "../lib/films";
+
+interface Props {
+  film: Film;
+  feature?: boolean;
+  level?: "h2" | "h3";
+  /** Render as a list item carrying filter tags. */
+  item?: boolean;
+}
+const { film, feature = false, level: H = "h3", item = false } = Astro.props;
+const f = film.data;
+const Tag = item ? "li" : "article";
+const tags = [...f.tools, ...(f.genre ? [f.genre] : [])];
+---
+
+<Tag class:list={["film", { "film--feature": feature }]} id={item ? `film-${film.id}` : undefined} data-tags={item ? tags.join("|") : undefined}>
+  <FilmPlayer film={film} eager={feature} />
+  <p class="kicker">
+    {feature && "Film of the week · "}
+    {f.genre && `${f.genre} · `}
+    {f.runtime}
+  </p>
+  <H>{f.title}</H>
+  <p class="film__credit">
+    By{" "}
+    <a href={f.creatorUrl} rel="noopener">
+      {f.creator}
+    </a>
+    {f.sample && <span class="tag tag--sample" style="margin-left:var(--s2)">Sample</span>}
+  </p>
+  <p>{f.summary}</p>
+  {
+    f.tools.length > 0 && (
+      <p class="film__tools">
+        <span class="visually-hidden">Made with: </span>
+        {f.tools.map((t) => (
+          <span class="tag">{t}</span>
+        ))}
+      </p>
+    )
+  }
+</Tag>

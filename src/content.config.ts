@@ -18,7 +18,6 @@ const posts = defineCollection({
     // Optional. The portal reads these when present and falls back to
     // parsing the markdown body when they are not. See DESIGN.md.
     issue: z.number().int().positive().optional(),
-    city: z.string().optional(),
     summary: z.string().optional(),
     image: z.string().optional(),
     stories: z
@@ -40,27 +39,37 @@ const opportunities = defineCollection({
   schema: z.object({
     title: z.string(),
     org: z.string(),
-    city: z.enum(["Mumbai", "Delhi NCR", "Bengaluru", "Hyderabad", "Pune", "Chennai", "Remote"]),
-    type: z.enum(["Job", "Freelance", "Grant", "Tender", "Hackathon", "Event"]),
+    type: z.enum(["Job", "Freelance", "Grant", "Hackathon", "Filmmaking", "Event"]),
+    /** Free text, shown as a small tag: "Remote", "Worldwide", "Online" or a place. */
+    location: z.string().optional(),
     deadline: z.coerce.date(),
     url: z.string().url(),
     summary: z.string(),
     postedDate: z.coerce.date(),
     featured: z.boolean().default(false),
-    /** True for placeholder entries. Rendered with a SAMPLE stamp. */
+    /** True for placeholder entries. Rendered with a SAMPLE tag. */
     sample: z.boolean().default(false),
   }),
 });
 
-const media = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "./src/content/media" }),
+const films = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/films" }),
   schema: z.object({
     title: z.string(),
-    type: z.enum(["video", "live", "podcast"]),
-    url: z.string().url(),
-    date: z.coerce.date(),
-    thumbnail: z.string().optional(),
+    creator: z.string(),
+    /** The creator's channel. Always shown as the credit link. */
+    creatorUrl: z.string().url(),
+    /** The 11-character YouTube video ID. Videos are embedded, never re-hosted. */
+    youtubeId: z.string(),
+    runtime: z.string(),
+    tools: z.array(z.string()).default([]),
+    genre: z.string().optional(),
+    summary: z.string(),
+    addedDate: z.coerce.date(),
+    featured: z.boolean().default(false),
+    /** True for placeholder entries. Rendered without a player. */
+    sample: z.boolean().default(false),
   }),
 });
 
-export const collections = { posts, opportunities, media };
+export const collections = { posts, opportunities, films };

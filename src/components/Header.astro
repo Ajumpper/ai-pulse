@@ -1,7 +1,6 @@
 ---
-import CitySelector from "./CitySelector.astro";
-import Logo from "./Logo.astro";
-import { SITE, href } from "../lib/site";
+import Brand from "./Brand.astro";
+import { href } from "../lib/site";
 
 interface Props {
   bare?: boolean;
@@ -11,35 +10,16 @@ const { bare = false } = Astro.props;
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
 const links = [
   { label: "Today", to: "/", match: (p: string) => p === "/" },
-  { label: "Issues", to: "/issues/", match: (p: string) => p.startsWith("/issues") },
   { label: "Opportunities", to: "/opportunities/", match: (p: string) => p.startsWith("/opportunities") },
+  { label: "AI Movies", to: "/movies/", match: (p: string) => p.startsWith("/movies") },
+  { label: "Archive", to: "/issues/", match: (p: string) => p.startsWith("/issues") || p.startsWith("/posts") },
   { label: "About", to: "/about/", match: (p: string) => p.startsWith("/about") },
 ];
 ---
 
-{
-  !bare && (
-    <div class="topbar">
-      <div class="wrap topbar__row">
-        <CitySelector />
-        <a href={href("/opportunities/")}>See the board</a>
-      </div>
-    </div>
-  )
-}
 <header class="header">
   <div class="wrap header__row">
-    {
-      bare ? (
-        <span class="logo">
-          <Logo />
-        </span>
-      ) : (
-        <a class="logo" href={href("/")} aria-label={`${SITE.name} home`}>
-          <Logo />
-        </a>
-      )
-    }
+    <Brand to={bare ? undefined : href("/")} />
     {
       !bare && (
         <>

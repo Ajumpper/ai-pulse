@@ -1,0 +1,15 @@
+{
+  "sample": true,
+  "title": "Night Shift",
+  "creator": "Sample Creator Six",
+  "creatorUrl": "https://example.com/sample-creator/sample-06-night-shift",
+  "youtubeId": "SAMPLE",
+  "runtime": "5:20",
+  "tools": [
+    "Sample video model"
+  ],
+  "genre": "Thriller",
+  "summary": "A call-centre agent realises the caller knows what she will say next.",
+  "addedDate": "2026-11-15",
+  "featured": false
+}

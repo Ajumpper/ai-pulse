@@ -50,6 +50,8 @@ export function issueNo(n: number): string {
   return String(n).padStart(3, "0");
 }
 
-export function dateline(city: string, key: string, n: number): string {
-  return `${city} · ${datelineDate(key)} · Issue ${issueNo(n)}`;
+/** "Sat 29 Aug 2026 · Issue 001" */
+export function issueMeta(key: string, n: number): string {
+  const d = [parts(key, { weekday: "short" }), parts(key, { day: "2-digit" }), parts(key, { month: "short" }), parts(key, { year: "numeric" })].join(" ");
+  return `${d} · Issue ${issueNo(n)}`;
 }

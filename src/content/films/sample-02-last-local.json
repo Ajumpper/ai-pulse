@@ -1,0 +1,15 @@
+{
+  "sample": true,
+  "title": "The Last Local",
+  "creator": "Sample Creator Two",
+  "creatorUrl": "https://example.com/sample-creator/sample-02-last-local",
+  "youtubeId": "SAMPLE",
+  "runtime": "3:48",
+  "tools": [
+    "Sample video model"
+  ],
+  "genre": "Sci-fi",
+  "summary": "A Mumbai train that only stops at stations that no longer exist.",
+  "addedDate": "2026-12-01",
+  "featured": false
+}

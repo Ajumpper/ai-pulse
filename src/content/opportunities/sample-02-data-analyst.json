@@ -2,10 +2,10 @@
   "sample": true,
   "title": "Data analyst, AI operations",
   "org": "Sample Manufacturing Ltd.",
-  "city": "Pune",
+  "location": "Pune",
   "type": "Job",
   "deadline": "2026-12-28",
-  "url": "https://example.com/sample-opportunity/sample-07-pune-job-data",
+  "url": "https://example.com/sample-opportunity/sample-02-data-analyst",
   "summary": "Build dashboards and evaluation sets for a plant-floor vision system.",
   "postedDate": "2026-12-04",
   "featured": false

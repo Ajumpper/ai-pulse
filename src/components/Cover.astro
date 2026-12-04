@@ -1,36 +1,13 @@
 ---
-/**
- * Image slot. Shows the image when one is supplied; otherwise a plain block
- * with a quiet mark (story or issue number) so the layout holds its shape
- * until the pipeline provides images.
- */
+// Image slot for story and issue images supplied by the pipeline.
 interface Props {
-  src?: string;
+  src: string;
   alt?: string;
-  /** Short text shown inside the empty block, e.g. "01". Decorative. */
-  mark?: string;
-  square?: boolean;
-  /** Load eagerly for the first image on a page. */
   eager?: boolean;
 }
-const { src, alt = "", mark = "", square = false, eager = false } = Astro.props;
+const { src, alt = "", eager = false } = Astro.props;
 ---
 
-<div class:list={["cover", { "cover--square": square }]}>
-  {
-    src ? (
-      <img
-        src={src}
-        alt={alt}
-        width={square ? 176 : 1280}
-        height={square ? 176 : 720}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-      />
-    ) : (
-      <span class="cover__mark" aria-hidden="true">
-        {mark}
-      </span>
-    )
-  }
+<div class="cover">
+  <img src={src} alt={alt} width="1280" height="720" loading={eager ? "eager" : "lazy"} decoding="async" />
 </div>

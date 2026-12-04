@@ -1,0 +1,16 @@
+{
+  "sample": true,
+  "title": "Paper Tigers",
+  "creator": "Sample Creator Three",
+  "creatorUrl": "https://example.com/sample-creator/sample-03-paper-tigers",
+  "youtubeId": "SAMPLE",
+  "runtime": "4:30",
+  "tools": [
+    "Sample image model",
+    "Sample video model"
+  ],
+  "genre": "Animation",
+  "summary": "Origami animals escape a school notebook during exam week.",
+  "addedDate": "2026-11-28",
+  "featured": false
+}

@@ -1,94 +1,115 @@
 ---
+// Home. Order: header, hero (subscribe form beside today's five stories),
+// Opportunities, AI Movies, second subscribe block, footer.
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import SubscribeBlock from "../components/SubscribeBlock.astro";
-import StoryItem from "../components/StoryItem.astro";
 import OpportunityCard from "../components/OpportunityCard.astro";
-import MediaStrip from "../components/MediaStrip.astro";
-import IssueList from "../components/IssueList.astro";
-import { getIssues, storyId } from "../lib/issues";
-import { getOpportunities } from "../lib/opportunities";
-import { dateline } from "../lib/dates";
-import { DEFAULT_CITY, href } from "../lib/site";
+import FilmCard from "../components/FilmCard.astro";
+import { getOpportunities, topOpportunities } from "../lib/opportunities";
+import { getFilms, featuredFilm, playable } from "../lib/films";
+import { SITE, OPP_TYPES, href } from "../lib/site";
 
-const issues = await getIssues();
-const today = issues[0];
-const [lead, ...rest] = today?.stories ?? [];
-const recent = issues.slice(0, 6);
-const issueUrl = today ? href(`/issues/${today.date}/`) : "";
+const opps = topOpportunities(await getOpportunities(), 4);
 
-// Server-render the default city so first paint is already right.
-// src/scripts/site.js re-applies this for the reader's stored city.
-const NEAR_LIMIT = 4;
-const opps = await getOpportunities();
-const local = opps.filter((o) => o.data.city === DEFAULT_CITY);
-const remote = opps.filter((o) => o.data.city === "Remote");
-const visible = new Set([...local, ...remote].slice(0, NEAR_LIMIT).map((o) => o.id));
+const films = await getFilms();
+const feature = featuredFilm(films);
+const shorts = films.filter((f) => f !== feature).slice(0, 4);
 ---
 
 <Base>
   <Hero formId="hero" />
 
-  <section class="wrap section" aria-labelledby="today-h">
+  <section class="wrap section" aria-labelledby="opps-h">
     <div class="section-head">
       <div>
-        <h2 id="today-h">Today's issue</h2>
-        {
-          today && (
-            <p class="meta">
-              <span data-issue-date={today.date}>Latest</span> · {dateline(today.city, today.date, today.number)}
-            </p>
-          )
-        }
+        <span class="bar"></span>
+        <h2 id="opps-h">Opportunities</h2>
+        <p class="meta">{OPP_TYPES.map((t) => t.label).join(" · ")}</p>
       </div>
-      {today && <a class="link-more" href={issueUrl}>Read the full issue</a>}
+      <a class="link-more" href={href("/opportunities/")}>See all opportunities</a>
     </div>
     {
-      lead ? (
-        <div class="grid">
-          <div class="col-7">
-            <StoryItem story={lead} n={1} variant="lead" to={`${issueUrl}#${storyId(0)}`} />
-          </div>
-          <ol class="col-5 story-rows" role="list">
-            {rest.map((story, i) => (
-              <StoryItem story={story} n={i + 2} variant="row" to={`${issueUrl}#${storyId(i + 1)}`} />
-            ))}
-          </ol>
-        </div>
+      opps.length > 0 ? (
+        <ul class="cards cards--grid cards--four" role="list">
+          {opps.map((opp) => (
+            <OpportunityCard opp={opp} />
+          ))}
+        </ul>
       ) : (
-        <p class="muted">The first issue has not been filed yet.</p>
+        <p class="muted">No opportunities are listed yet.</p>
       )
     }
   </section>
 
-  <section class="band-fill section" aria-labelledby="near-h">
-    <div class="wrap" data-near data-limit={NEAR_LIMIT}>
+  <section class="band-dark section" aria-labelledby="movies-h">
+    <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 id="near-h">
-            Opportunities near you: <span data-city-label>{DEFAULT_CITY}</span>
-          </h2>
-          <p class="meta">Jobs · Freelance · Grants · Tenders · Hackathons · Events</p>
+          <span class="bar"></span>
+          <h2 id="movies-h">AI Movies</h2>
         </div>
-        <a class="link-more" href={href("/opportunities/")}>See the full board</a>
+        <a class="link-more" href={href("/movies/")}>See all films</a>
       </div>
-      <p class="muted" style="margin-bottom:var(--s4)" data-near-empty hidden={local.length > 0}>
-        Nothing listed in <span data-city-label>{DEFAULT_CITY}</span> yet. Here is what you can do from anywhere.
+      {
+        feature ? (
+          <div class="grid">
+            <div class="col-7">
+              <FilmCard film={feature} feature />
+            </div>
+            <div class="col-5">
+              <h3 class="meta" style="margin-bottom:var(--s4)">
+                Best AI shorts
+              </h3>
+              <ul class="film-rows" role="list">
+                {shorts.map((film) => (
+                  <li>
+                    <article class="film-row">
+                      <div class="cover">
+                        {playable(film) && (
+                          <img
+                            src={`https://i.ytimg.com/vi/${film.data.youtubeId}/mqdefault.jpg`}
+                            alt=""
+                            width="320"
+                            height="180"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
+                      </div>
+                      <div>
+                        <h3>
+                          <a href={href(`/movies/#film-${film.id}`)}>{film.data.title}</a>
+                        </h3>
+                        <p class="film__credit">
+                          By{" "}
+                          <a href={film.data.creatorUrl} rel="noopener">
+                            {film.data.creator}
+                          </a>
+                          {` · ${film.data.runtime}`}
+                          {film.data.sample && (
+                            <span class="tag tag--sample" style="margin-left:var(--s2)">
+                              Sample
+                            </span>
+                          )}
+                        </p>
+                      </div>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <p>No films have been added yet.</p>
+        )
+      }
+      <p class="link-list">
+        <a class="btn" href={href("/opportunities/?type=Filmmaking")}>Filmmaking opportunities</a>
+        <a class="btn btn--ghost" href={href("/movies/submit/")}>Submit your film</a>
+        <a class="btn btn--ghost" href={href(SITE.learnFilmmakingPath)}>Learn AI filmmaking</a>
       </p>
-      <ul class="opps opps--grid opps--four" role="list">
-        {opps.map((opp) => <OpportunityCard opp={opp} hidden={!visible.has(opp.id)} />)}
-      </ul>
     </div>
-  </section>
-
-  <MediaStrip />
-
-  <section class="wrap section" aria-labelledby="recent-h">
-    <div class="section-head">
-      <h2 id="recent-h">Recent issues</h2>
-      <a class="link-more" href={href("/issues/")}>All issues</a>
-    </div>
-    <IssueList issues={recent} as="cards" />
   </section>
 
   <SubscribeBlock />

@@ -1,0 +1,20 @@
+---
+// The AI FUTURENAMA logo, straight from /public/brand.
+// Never recreate, recolour or stretch it. The .logo wrapper adds clear space
+// equal to the capsule height (see --logo-h in tokens.css).
+import { BRAND, SITE, href } from "../lib/site";
+
+interface Props {
+  /** The surface the logo sits on. */
+  on?: "light" | "dark";
+  /** Link target. Omit for an unlinked logo (landing page). */
+  to?: string;
+}
+const { on = "light", to } = Astro.props;
+const src = href(on === "dark" ? BRAND.onDark : BRAND.onLight);
+const Tag = to ? "a" : "span";
+---
+
+<Tag class="logo" href={to} aria-label={to ? `${SITE.name} home` : undefined}>
+  <img src={src} alt={SITE.name} width={BRAND.logoWidth} height={BRAND.logoHeight} />
+</Tag>

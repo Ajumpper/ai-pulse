@@ -4,22 +4,21 @@ import { dateKey, shortDate } from "../lib/dates";
 
 interface Props {
   opp: Opportunity;
-  hidden?: boolean;
   level?: "h2" | "h3";
 }
-const { opp, hidden = false, level: H = "h3" } = Astro.props;
+const { opp, level: H = "h3" } = Astro.props;
 const o = opp.data;
 const deadline = dateKey(o.deadline);
 const posted = dateKey(o.postedDate);
 const verb = o.type === "Event" || o.type === "Hackathon" ? "Date" : "Deadline";
 ---
 
-<li class="opp" data-opp data-city={o.city} data-type={o.type} hidden={hidden}>
+<li class="card opp" data-tags={o.type}>
   <p class="opp__top">
     <span class="kicker">{o.type}</span>
-    <span class="meta">{o.city}</span>
-    <span class="badge" data-posted={posted} hidden>New</span>
-    {o.sample && <span class="badge badge--outline">Sample</span>}
+    {o.location && <span class="tag">{o.location}</span>}
+    <span class="tag tag--new" data-posted={posted} hidden>New</span>
+    {o.sample && <span class="tag tag--sample">Sample</span>}
   </p>
   <div>
     <H>{o.title}</H>
@@ -31,7 +30,7 @@ const verb = o.type === "Event" || o.type === "Hackathon" ? "Date" : "Deadline";
       <span class="meta">{verb}</span>
       <time datetime={deadline}>{` ${shortDate(deadline)} ${deadline.slice(0, 4)}`}</time>
     </span>
-    <span class="badge badge--quiet" data-deadline={deadline} hidden></span>
+    <span class="tag tag--soon" data-deadline={deadline} hidden></span>
     <a href={o.url} rel="noopener">
       View source<span class="visually-hidden">: {o.title}, {o.org}</span>
     </a>

@@ -1,0 +1,88 @@
+---
+import Base from "../../layouts/Base.astro";
+import FilmCard from "../../components/FilmCard.astro";
+import TypeFilter from "../../components/TypeFilter.astro";
+import SubscribeBlock from "../../components/SubscribeBlock.astro";
+import { getFilms, featuredFilm } from "../../lib/films";
+import { SITE, href } from "../../lib/site";
+
+const films = await getFilms();
+const feature = featuredFilm(films);
+const hasSamples = films.some((f) => f.data.sample);
+
+// Filters appear only when the data has tools or genres to filter by.
+const uniq = (list: string[]) => [...new Set(list)].sort((a, b) => a.localeCompare(b));
+const genres = uniq(films.flatMap((f) => (f.data.genre ? [f.data.genre] : [])));
+const tools = uniq(films.flatMap((f) => f.data.tools));
+const options = [...genres, ...tools].map((v) => ({ value: v, label: v }));
+---
+
+<Base
+  title="AI Movies"
+  description="A film of the week and the best AI short films, each credited to its maker with a link to their channel."
+>
+  <noscript slot="head">
+    <style>
+      [data-filter-form],
+      [data-filter-count] {
+        display: none;
+      }
+    </style>
+  </noscript>
+
+  <section class="band-dark section" aria-labelledby="movies-h">
+    <div class="wrap grid">
+      <header class="col-5 stack">
+        <p class="kicker">AI Movies</p>
+        <h1 id="movies-h" class="title-page">The best films made with AI</h1>
+        <p class="lede">
+          One film of the week and a growing shelf of shorts. Every film plays from its maker's own YouTube upload and
+          is credited to them.
+        </p>
+        {
+          hasSamples && (
+            <p style="font-size:var(--text-sm)">
+              Entries tagged Sample are placeholders that show the layout. They are not real films.
+            </p>
+          )
+        }
+        <p class="link-list">
+          <a class="btn" href={href("/movies/submit/")}>Submit your film</a>
+          <a class="btn btn--ghost" href={href("/opportunities/?type=Filmmaking")}>Filmmaking opportunities</a>
+          <a class="btn btn--ghost" href={href(SITE.learnFilmmakingPath)}>Learn AI filmmaking</a>
+        </p>
+      </header>
+      <div class="col-7">
+        {feature ? <FilmCard film={feature} feature level="h2" /> : <p>No films have been added yet.</p>}
+      </div>
+    </div>
+  </section>
+
+  {
+    films.length > 0 && (
+      <section class="wrap section" aria-labelledby="shorts-h" data-filter data-param="tag" data-noun="films">
+        <div class="section-head">
+          <div>
+            <span class="bar" />
+            <h2 id="shorts-h">All shorts</h2>
+          </div>
+          <p class="meta" role="status" data-filter-count>
+            {films.length} films
+          </p>
+        </div>
+        {options.length > 0 && (
+          <div style="margin-bottom:var(--s6)">
+            <TypeFilter legend="Filter by genre or tool" options={options} />
+          </div>
+        )}
+        <ul class="cards cards--grid" role="list" style="gap:var(--s6) var(--col-gap)">
+          {films.map((film) => (
+            <FilmCard film={film} item />
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <SubscribeBlock id="movies-sub" heading="A new film of the week, every week" />
+</Base>

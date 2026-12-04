@@ -1,5 +1,5 @@
 ---
-// The closing subscribe band used before the footer and at the end of issues.
+// The second subscribe block, used before the footer and at the end of issues.
 import SubscribeForm from "./SubscribeForm.astro";
 import { SITE } from "../lib/site";
 
@@ -15,14 +15,13 @@ const {
 } = Astro.props;
 ---
 
-<section class="band-dark section" aria-labelledby={`${id}-h`}>
+<section class="band-surface section" aria-labelledby={`${id}-h`}>
   <div class="wrap">
-    <div class="measure-center stack center">
-      <h2 id={`${id}-h`}>{heading}</h2>
+    <div class="card measure-center stack">
+      <span class="bar"></span>
+      <h2 id={`${id}-h`} class="title-page">{heading}</h2>
       <p class="lede">{text}</p>
-      <div style="max-width:32rem;margin-inline:auto;text-align:left">
-        <SubscribeForm id={id} />
-      </div>
+      <SubscribeForm id={id} />
     </div>
   </div>
 </section>

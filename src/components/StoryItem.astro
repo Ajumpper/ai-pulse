@@ -7,12 +7,11 @@ interface Props {
   /** 1-based position. Omit for unnumbered "also today" stories. */
   n?: number;
   /**
-   * lead = big feature with image slot (home).
-   * row  = compact row with thumbnail (home, landing page).
+   * row  = number, headline, one line of why it matters, source (home, landing page).
    * full = whole story (issue page; also the model for the email).
    */
-  variant?: "lead" | "row" | "full";
-  /** Link the headline here (lead and row), e.g. the issue page anchor. */
+  variant?: "row" | "full";
+  /** Link the headline here (row), e.g. the issue page anchor. */
   to?: string;
   id?: string;
   /** False on the landing page: no links that lead away from subscribing. */
@@ -24,38 +23,21 @@ const source = story.sourceName || "Source";
 ---
 
 {
-  variant === "lead" && (
-    <article class="story-lead" id={id}>
-      <Cover src={story.image} alt={story.imageAlt} mark={no} eager />
-      <p class="kicker">
-        {no} · {source}
-      </p>
-      <h3>{to ? <a href={to}>{story.headline}</a> : story.headline}</h3>
-      {story.why && (
-        <p class="why clamp-3">
-          <b>Why it matters: </b>
-          <span set:html={story.why} />
-        </p>
-      )}
-      {links && story.sourceUrl && (
-        <p>
-          <a class="link-more" href={story.sourceUrl} rel="noopener">
-            Read at {source}
-          </a>
-        </p>
-      )}
-    </article>
-  )
-}
-
-{
   variant === "row" && (
     <li id={id}>
       <article class="story-row">
-        <Cover src={story.image} alt={story.imageAlt} mark={no} square />
+        <span class="story-row__no" aria-hidden="true">
+          {no}
+        </span>
         <div class="story-row__body">
-          <p class="kicker">
-            {no && `${no} · `}
+          <h3>{to && links ? <a href={to}>{story.headline}</a> : story.headline}</h3>
+          {story.why && (
+            <p class="why clamp-2">
+              <b>Why it matters: </b>
+              <span set:html={story.why} />
+            </p>
+          )}
+          <p class="meta">
             {links && story.sourceUrl ? (
               <a href={story.sourceUrl} rel="noopener">
                 {source}
@@ -64,13 +46,6 @@ const source = story.sourceName || "Source";
               source
             )}
           </p>
-          <h3>{to ? <a href={to}>{story.headline}</a> : story.headline}</h3>
-          {story.why && (
-            <p class="why clamp-2">
-              <b>Why it matters: </b>
-              <span set:html={story.why} />
-            </p>
-          )}
         </div>
       </article>
     </li>

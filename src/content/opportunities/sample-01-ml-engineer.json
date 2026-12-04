@@ -2,11 +2,11 @@
   "sample": true,
   "title": "Machine learning engineer, recommendations",
   "org": "Sample Streaming Co.",
-  "city": "Mumbai",
+  "location": "Mumbai",
   "type": "Job",
   "deadline": "2026-12-07",
-  "url": "https://example.com/sample-opportunity/sample-01-mumbai-ml-engineer",
-  "summary": "Three or more years shipping ranking models. Hybrid, Andheri East.",
+  "url": "https://example.com/sample-opportunity/sample-01-ml-engineer",
+  "summary": "Three or more years shipping ranking models. Hybrid role.",
   "postedDate": "2026-12-03",
   "featured": true
 }

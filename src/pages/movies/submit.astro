@@ -1,0 +1,130 @@
+---
+/**
+ * Submit your film. Uses the same configurable form action as the subscribe
+ * form (PUBLIC_SUBSCRIBE_ACTION), with source = "submit-film" so the platform
+ * can tell the two apart.
+ *
+ * DEMO MODE: while PUBLIC_SUBSCRIBE_ACTION is empty the form posts nowhere and
+ * only shows the success state with a visible "demo" note.
+ * Validation lives in src/scripts/site.js (initForm).
+ */
+import Base from "../../layouts/Base.astro";
+import { href } from "../../lib/site";
+
+const action = (import.meta.env.PUBLIC_SUBSCRIBE_ACTION as string | undefined) || "";
+const demo = !action;
+
+const fields = [
+  { id: "film-name", name: "name", label: "Your name", type: "text", auto: "name", required: true, what: "your name" },
+  {
+    id: "film-email",
+    name: "email",
+    label: "Email address",
+    type: "email",
+    auto: "email",
+    required: true,
+    what: "your email address",
+    placeholder: "you@example.com",
+  },
+  {
+    id: "film-link",
+    name: "youtube",
+    label: "YouTube link",
+    type: "url",
+    auto: "url",
+    required: true,
+    what: "the YouTube link to your film",
+    kind: "youtube",
+    placeholder: "https://youtu.be/…",
+    hint: "The film must be on your own channel. We embed it from there and credit you.",
+  },
+  {
+    id: "film-tools",
+    name: "tools",
+    label: "Tools used",
+    type: "text",
+    auto: "off",
+    required: false,
+    what: "the tools you used",
+    hint: "Optional. For example the video, image, voice and editing tools.",
+  },
+];
+---
+
+<Base
+  title="Submit your film"
+  description="Made a film with AI? Send us the YouTube link. We embed it from your channel and credit you."
+>
+  <div class="wrap section">
+    <div class="measure-center stack-lg">
+      <header class="stack">
+        <p class="kicker">AI Movies</p>
+        <h1 class="title-page">Submit your film</h1>
+        <p class="lede">
+          Made a film with AI? Send us the link. If we feature it, it plays from your own YouTube upload and is credited
+          to you with a link to your channel.
+        </p>
+        <p class="muted">We never download, re-host or re-upload a film.</p>
+      </header>
+
+      <div class="card">
+        <form action={action || undefined} method="post" novalidate data-form data-demo={demo ? "" : undefined}>
+          {
+            fields.map((f) => (
+              <div class="field">
+                <label class="meta" for={f.id}>
+                  {f.label}
+                  {!f.required && " (optional)"}
+                </label>
+                <input
+                  id={f.id}
+                  name={f.name}
+                  type={f.type}
+                  autocomplete={f.auto}
+                  placeholder={f.placeholder}
+                  required={f.required}
+                  data-name={f.what}
+                  data-kind={f.kind}
+                  aria-describedby={`${f.id}-error${f.hint ? ` ${f.id}-hint` : ""}`}
+                />
+                <p class="form-error" id={`${f.id}-error`} role="alert" />
+                {f.hint && (
+                  <p class="muted" id={`${f.id}-hint`} style="margin-top:var(--s2);font-size:var(--text-sm)">
+                    {f.hint}
+                  </p>
+                )}
+              </div>
+            ))
+          }
+          <input type="hidden" name="source" value="submit-film" />
+          <p style="margin-top:var(--s5)">
+            <button class="btn" type="submit">
+              <span class="switch" aria-hidden="true" />
+              Send my film
+            </button>
+          </p>
+        </form>
+
+        <div class="form-done" role="status" tabindex="-1" data-done hidden>
+          <span class="switch switch--on" aria-hidden="true" />
+          <p>
+            <strong>Thank you. </strong>
+            We watch every film that is sent in and will email you if we feature yours.
+            {
+              demo && (
+                <span class="muted">
+                  <br />
+                  Demo mode: submissions are not connected yet, so nothing was sent or saved.
+                </span>
+              )
+            }
+          </p>
+        </div>
+      </div>
+
+      <p>
+        <a class="link-more" href={href("/movies/")}>Back to AI Movies</a>
+      </p>
+    </div>
+  </div>
+</Base>

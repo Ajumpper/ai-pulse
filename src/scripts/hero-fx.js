@@ -115,7 +115,7 @@ if (canvas) {
     }
 
     // Particles and glyphs
-    ctx.font = '500 12px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.font = '600 12px "Montserrat", system-ui, sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     for (const p of parts) {

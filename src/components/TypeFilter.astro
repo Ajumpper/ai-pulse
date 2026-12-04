@@ -1,0 +1,30 @@
+---
+// A row of filter chips. Works with initFilter in src/scripts/site.js:
+// place it inside a [data-filter] wrapper next to items with data-tags.
+interface Props {
+  legend: string;
+  allLabel?: string;
+  options: readonly { value: string; label: string }[];
+}
+const { legend, allLabel = "All", options } = Astro.props;
+---
+
+<form aria-label={legend} data-filter-form>
+  <fieldset>
+    <legend class="visually-hidden">{legend}</legend>
+    <div class="chips">
+      <label class="chip">
+        <input type="radio" name="filter" value="All" data-label={allLabel} checked />
+        <span>{allLabel}</span>
+      </label>
+      {
+        options.map((o) => (
+          <label class="chip">
+            <input type="radio" name="filter" value={o.value} data-label={o.label} />
+            <span>{o.label}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+</form>

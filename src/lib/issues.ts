@@ -10,7 +10,6 @@
  */
 import { getCollection, type CollectionEntry } from "astro:content";
 import { dateKey } from "./dates";
-import { SITE } from "./site";
 
 export const STORIES_PER_ISSUE = 5;
 
@@ -30,7 +29,6 @@ export interface Story {
 export interface Issue {
   date: string;
   number: number;
-  city: string;
   title: string;
   /** Intro paragraphs as safe inline HTML. */
   intro: string[];
@@ -158,7 +156,6 @@ export async function getIssues(): Promise<Issue[]> {
     return {
       date,
       number: dayPosts.find((p) => p.data.issue)?.data.issue ?? i + 1,
-      city: dayPosts.find((p) => p.data.city)?.data.city ?? SITE.filedFrom,
       title: lead.post.data.title,
       intro: lead.intro,
       introText: plain(lead.intro.join(" ").replace(/<[^>]+>/g, "")),

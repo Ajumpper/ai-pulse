@@ -1,0 +1,16 @@
+{
+  "sample": true,
+  "title": "Monsoon Signal",
+  "creator": "Sample Creator One",
+  "creatorUrl": "https://example.com/sample-creator/sample-01-monsoon-signal",
+  "youtubeId": "SAMPLE",
+  "runtime": "6:12",
+  "tools": [
+    "Sample video model",
+    "Sample voice tool"
+  ],
+  "genre": "Drama",
+  "summary": "A weather station operator on the Konkan coast starts receiving forecasts from next year.",
+  "addedDate": "2026-12-03",
+  "featured": true
+}

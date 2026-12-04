@@ -1,100 +1,69 @@
 ---
 import Base from "../layouts/Base.astro";
 import OpportunityCard from "../components/OpportunityCard.astro";
+import TypeFilter from "../components/TypeFilter.astro";
 import SubscribeForm from "../components/SubscribeForm.astro";
 import SubscribeBlock from "../components/SubscribeBlock.astro";
 import { getOpportunities } from "../lib/opportunities";
-import { CITIES, OPP_TYPES, DEFAULT_CITY, href } from "../lib/site";
+import { OPP_TYPES, href } from "../lib/site";
 
 const opps = await getOpportunities();
 const hasSamples = opps.some((o) => o.data.sample);
-// Server-render the default city; src/scripts/site.js takes over from there.
-const initial = opps.filter((o) => o.data.city === DEFAULT_CITY).length;
 ---
 
 <Base
-  title="AI opportunities by city"
-  description="AI jobs, freelance work, grants, tenders, hackathons and events in Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Chennai and remote."
+  title="AI opportunities"
+  description="AI jobs, freelance work, grants, hackathons, filmmaking calls and events. Every listing links to its original source."
 >
   <noscript slot="head">
     <style>
-      [data-board] [data-opp][hidden] {
-        display: flex !important;
-      }
-      [data-board] .filters,
-      [data-board-count] {
+      [data-filter-form],
+      [data-filter-count] {
         display: none;
       }
     </style>
   </noscript>
 
-  <div class="wrap section" data-board>
+  <div class="wrap section" data-filter data-param="type" data-noun="opportunities">
     <header class="stack measure">
-      <p class="kicker">Opportunities board</p>
-      <h1 class="title-page">AI opportunities by city</h1>
+      <p class="kicker">Opportunities</p>
+      <h1 class="title-page">AI opportunities</h1>
       <p class="lede">
-        Jobs, freelance work, grants, tenders, hackathons and events. Every listing links to its original source.
+        Jobs, freelance work, grants, hackathons, filmmaking calls and events. Every listing links to its original
+        source.
       </p>
       {
         hasSamples && (
           <p class="muted" style="font-size:var(--text-sm)">
-            Listings marked SAMPLE are placeholders that show the layout. They are not real.
+            Listings tagged Sample are placeholders that show the layout. They are not real.
           </p>
         )
       }
     </header>
 
-    <form class="filters" style="margin-top:var(--s6)" aria-label="Filter opportunities">
-      <fieldset>
-        <legend class="meta">City</legend>
-        <div class="chips">
-          {
-            ["All", ...CITIES].map((c) => (
-              <label class="chip">
-                <input type="radio" name="city" value={c} checked={c === DEFAULT_CITY} />
-                <span>{c === "All" ? "All cities" : c}</span>
-              </label>
-            ))
-          }
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend class="meta">Type</legend>
-        <div class="chips">
-          {
-            ["All", ...OPP_TYPES].map((t) => (
-              <label class="chip">
-                <input type="radio" name="type" value={t} checked={t === "All"} />
-                <span>{t === "All" ? "All types" : t}</span>
-              </label>
-            ))
-          }
-        </div>
-      </fieldset>
-    </form>
+    <div style="margin-top:var(--s6)">
+      <TypeFilter legend="Filter by type" options={OPP_TYPES} />
+    </div>
 
-    <p class="meta" style="margin-block:var(--s5) var(--s4)" role="status" data-board-count>
-      {initial === 0 ? `Nothing listed for ${DEFAULT_CITY}` : `${initial} ${initial === 1 ? "opportunity" : "opportunities"} in ${DEFAULT_CITY}`}
+    <p class="meta" style="margin-block:var(--s5) var(--s4)" role="status" data-filter-count>
+      {opps.length} opportunities
     </p>
 
-    <ul class="opps opps--grid" role="list">
-      {opps.map((opp) => <OpportunityCard opp={opp} level="h2" hidden={opp.data.city !== DEFAULT_CITY} />)}
+    <ul class="cards cards--grid" role="list">
+      {opps.map((opp) => <OpportunityCard opp={opp} level="h2" />)}
     </ul>
 
-    <div class="panel measure stack" data-board-empty hidden={initial > 0}>
-      <h2>
-        No <span data-empty-what>opportunities</span> for <span data-empty-where>{DEFAULT_CITY}</span> right now.
-      </h2>
-      <p class="muted">Leave your email and you will hear from us the day something is listed there.</p>
+    <div class="card measure stack" data-filter-empty hidden>
+      <h2>Nothing in <span data-filter-label>this type</span> right now.</h2>
+      <p class="muted">Leave your email and you will hear from us the day something is listed.</p>
       <SubscribeForm
         id="notify"
         source="opportunities-empty"
         label="Tell me when there is"
-        button="Tell me"
         trust="One email when something is listed. Unsubscribe anytime."
         successTitle="Noted."
-        successText="You will get an email when something is listed there."
-        withCity
+        successText="You will get an email when something is listed."
+        withInterest
       />
     </div>
 
@@ -106,6 +75,6 @@ const initial = opps.filter((o) => o.data.city === DEFAULT_CITY).length;
   <SubscribeBlock
     id="opps-sub"
     heading="New opportunities, every morning"
-    text="The daily briefing carries the newest listings for your city alongside the five stories."
+    text="The daily briefing carries the newest listings alongside the five stories."
   />
 </Base>

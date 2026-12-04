@@ -1,0 +1,16 @@
+{
+  "sample": true,
+  "title": "Archive of Rain",
+  "creator": "Sample Creator Five",
+  "creatorUrl": "https://example.com/sample-creator/sample-05-archive-of-rain",
+  "youtubeId": "SAMPLE",
+  "runtime": "7:05",
+  "tools": [
+    "Sample image model",
+    "Sample voice tool"
+  ],
+  "genre": "Documentary",
+  "summary": "An essay film built from generated memories of a city before the flyovers.",
+  "addedDate": "2026-11-20",
+  "featured": false
+}

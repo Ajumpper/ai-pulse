@@ -5,7 +5,7 @@ import "../styles/utilities.css";
 import "../styles/components.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE, href, absolute } from "../lib/site";
+import { SITE, BRAND, href, absolute } from "../lib/site";
 
 interface Props {
   title?: string;
@@ -30,7 +30,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: the daily AI briefing for India`;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: the daily AI briefing`;
 const canonicalUrl = new URL(canonical, Astro.site ?? Astro.url).href;
 const imageUrl = absolute(image, Astro.site);
 
@@ -39,19 +39,19 @@ const imageUrl = absolute(image, Astro.site);
 const face = (family: string, file: string, weight: number, style = "normal") =>
   `@font-face{font-family:"${family}";src:url("${href(`/fonts/${file}`)}") format("woff2");font-weight:${weight};font-style:${style};font-display:swap}`;
 const fonts = [
-  face("IBM Plex Sans", "plex-sans-400.woff2", 400),
-  face("IBM Plex Sans", "plex-sans-400-italic.woff2", 400, "italic"),
-  face("IBM Plex Sans", "plex-sans-600.woff2", 600),
-  face("IBM Plex Sans", "plex-sans-700.woff2", 700),
-  face("IBM Plex Mono", "plex-mono-400.woff2", 400),
-  face("IBM Plex Mono", "plex-mono-500.woff2", 500),
-  `@font-face{font-family:"Plex Sans Fallback";src:local("Arial"),local("Roboto"),local("Helvetica");size-adjust:101.5%;ascent-override:101%;descent-override:27.5%;line-gap-override:0%}`,
-  `@font-face{font-family:"Plex Mono Fallback";src:local("Courier New"),local("Droid Sans Mono");size-adjust:100%;ascent-override:102%;descent-override:27%;line-gap-override:0%}`,
+  face("Montserrat", "montserrat-600.woff2", 600),
+  face("Montserrat", "montserrat-700.woff2", 700),
+  face("Inter", "inter-400.woff2", 400),
+  face("Inter", "inter-400-italic.woff2", 400, "italic"),
+  face("Inter", "inter-500.woff2", 500),
+  face("Inter", "inter-600.woff2", 600),
+  `@font-face{font-family:"Montserrat Fallback";src:local("Arial"),local("Roboto"),local("Helvetica");size-adjust:113%;ascent-override:85.7%;descent-override:22.2%;line-gap-override:0%}`,
+  `@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Roboto"),local("Helvetica");size-adjust:107%;ascent-override:90.5%;descent-override:22.5%;line-gap-override:0%}`,
 ].join("");
 ---
 
 <!doctype html>
-<html lang="en-IN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,7 +59,7 @@ const fonts = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#111110" />
+    <meta name="theme-color" content="#FFFFFF" />
 
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content={type} />
@@ -72,10 +72,14 @@ const fonts = [
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={SITE.xHandle} />
 
-    <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
+    <!-- Favicon and app icons are generated from the brand icon file. -->
+    <link rel="icon" type="image/svg+xml" href={href(BRAND.icon)} />
+    <link rel="icon" type="image/png" sizes="32x32" href={href("/icons/favicon-32.png")} />
+    <link rel="apple-touch-icon" href={href("/icons/apple-touch-icon.png")} />
+    <link rel="manifest" href={href("/manifest.webmanifest")} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} daily briefing`} href={href("/rss.xml")} />
-    <link rel="preload" as="font" type="font/woff2" href={href("/fonts/plex-sans-700.woff2")} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={href("/fonts/plex-sans-400.woff2")} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={href("/fonts/montserrat-700.woff2")} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={href("/fonts/inter-400.woff2")} crossorigin />
     <style is:inline set:html={fonts} />
     <slot name="head" />
   </head>

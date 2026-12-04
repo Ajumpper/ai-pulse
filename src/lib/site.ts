@@ -1,18 +1,19 @@
-/** Site-wide constants. Copy, cities and links live here, not in pages. */
+/** Site-wide constants. Copy, types and links live here, not in pages. */
 
 export const SITE = {
-  name: "AIfuturenama",
+  /** As written in the logo. */
+  name: "AI FUTURENAMA",
   promise: "Never miss what matters in AI.",
-  subPromise: "One briefing a day, plus the AI opportunities near you.",
+  subPromise: "One briefing a day, plus AI opportunities and the best AI films.",
   description:
-    "Never miss what matters in AI. One briefing a day, plus the AI opportunities near you: jobs, gigs, grants, tenders, hackathons and events across India.",
+    "Never miss what matters in AI. One briefing a day, plus AI opportunities (jobs, freelance work, grants, hackathons, filmmaking calls, events) and the best AI films.",
   trust: "Free. One email a day. Unsubscribe anytime.",
-  /** City the dispatch is filed from. Shown in every dateline. */
-  filedFrom: "Mumbai",
   xHandle: "@AIfuturenama",
   xUrl: "https://x.com/AIfuturenama",
   /** Set PUBLIC_CONTACT_EMAIL to show a mailto link. Never hard-code one here. */
   contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined) || "",
+  /** Where "Learn AI filmmaking" points. Replace with a real page or URL when one exists. */
+  learnFilmmakingPath: "/about/#work",
 
   /**
    * SOCIAL PROOF SLOT. Hidden while these are empty.
@@ -22,20 +23,26 @@ export const SITE = {
   proofLine: "" as string,
 };
 
-export const CITIES = [
-  "Mumbai",
-  "Delhi NCR",
-  "Bengaluru",
-  "Hyderabad",
-  "Pune",
-  "Chennai",
-  "Remote",
-] as const;
-export type City = (typeof CITIES)[number];
-export const DEFAULT_CITY: City = "Mumbai";
+/** Logo files in /public/brand. Never recreate, recolour or stretch them. */
+export const BRAND = {
+  onLight: "/brand/AIFUTURENAMA-logo-on-light.svg",
+  onDark: "/brand/AIFUTURENAMA-logo-on-dark.svg",
+  icon: "/brand/AIFUTURENAMA-icon.svg",
+  /** viewBox of the logo files, for width/height attributes. */
+  logoWidth: 841.4,
+  logoHeight: 100,
+};
 
-export const OPP_TYPES = ["Job", "Freelance", "Grant", "Tender", "Hackathon", "Event"] as const;
-export type OppType = (typeof OPP_TYPES)[number];
+/** Opportunity types: stored value and the plural label shown on filters. */
+export const OPP_TYPES = [
+  { value: "Job", label: "Jobs" },
+  { value: "Freelance", label: "Freelance" },
+  { value: "Grant", label: "Grants" },
+  { value: "Hackathon", label: "Hackathons" },
+  { value: "Filmmaking", label: "Filmmaking" },
+  { value: "Event", label: "Events" },
+] as const;
+export type OppType = (typeof OPP_TYPES)[number]["value"];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 

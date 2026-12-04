@@ -1,50 +1,47 @@
 /**
- * Share images, generated at build time: one per issue (dateline + top
- * headline) and /og/default.png for every other page.
+ * Share images, generated at build time: one per issue (date, issue number
+ * and top headline) and /og/default.png for every other page.
  * Uses sharp, which Astro already ships, so there is no extra dependency.
+ * The logo is composited from the brand file as is: never redrawn, and no
+ * text sits on the gradient.
  */
 import type { APIRoute, GetStaticPaths } from "astro";
+import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { getIssues, type Issue } from "../../lib/issues";
-import { dateline } from "../../lib/dates";
-import { SITE } from "../../lib/site";
+import { issueMeta } from "../../lib/dates";
+import { SITE, BRAND } from "../../lib/site";
 
 const W = 1200;
 const H = 630;
 const PAD = 80;
-const BG = "#FAFAF8";
-const INK = "#111110";
-const ACCENT = "#C2281B";
-const MUTED = "#5E5D57";
+const LOGO_H = 56;
+const INK = "#14161D";
+const MUTED = "#5B6070";
 
-const fontDir = path.join(process.cwd(), "src", "assets", "og-fonts");
-const SANS = { font: "IBM Plex Sans Bold", fontfile: path.join(fontDir, "plex-sans-700.ttf") };
-const MONO = { font: "IBM Plex Mono Medium", fontfile: path.join(fontDir, "plex-mono-500.ttf") };
+const root = process.cwd();
+const fontDir = path.join(root, "src", "assets", "og-fonts");
+const HEAD = { font: "Montserrat Bold", fontfile: path.join(fontDir, "montserrat-700.ttf") };
+const BODY = { font: "Inter Medium", fontfile: path.join(fontDir, "inter-500.ttf") };
+const logoSvg = fs.readFileSync(path.join(root, "public", BRAND.onLight));
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-async function text(
-  content: string,
-  face: { font: string; fontfile: string },
-  size: number,
-  color: string,
-  width = W - 2 * PAD,
-) {
-  const { data, info } = await sharp({
+async function text(content: string, face: { font: string; fontfile: string }, size: number, color: string) {
+  return sharp({
     text: {
       text: `<span foreground="${color}">${esc(content)}</span>`,
       font: `${face.font} ${size}`,
       fontfile: face.fontfile,
-      width,
+      width: W - 2 * PAD,
       dpi: 72,
       rgba: true,
-      spacing: Math.round(size * 0.08),
+      spacing: Math.round(size * 0.12),
     },
   })
     .png()
-    .toBuffer({ resolveWithObject: true });
-  return { data, height: info.height, width: info.width };
+    .toBuffer();
 }
 
 function clip(s: string, max: number) {
@@ -52,43 +49,32 @@ function clip(s: string, max: number) {
 }
 
 async function render(issue?: Issue): Promise<Buffer> {
-  const line = issue
-    ? dateline(issue.city, issue.date, issue.number).toUpperCase()
-    : "THE DAILY AI BRIEFING FOR INDIA";
+  const line = issue ? issueMeta(issue.date, issue.number) : "The daily AI briefing";
   const head = issue ? clip(issue.stories[0]?.headline ?? issue.title, 90) : SITE.promise;
+  const foot = issue ? "Five stories · Why they matter · Opportunities · AI films" : SITE.subPromise;
 
+  // White card with a thin gradient accent bar under the logo's clear space.
   const base = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-      <rect width="${W}" height="${H}" fill="${BG}"/>
-      <rect width="${W}" height="12" fill="${ACCENT}"/>
-      <g transform="translate(${PAD} 62) scale(1.75)">
-        <rect width="32" height="32" rx="7" fill="${ACCENT}"/>
-        <path d="M16 8 9 24M16 8l7 16M11.6 18h8.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="16" cy="8" r="2.7" fill="#fff"/><circle cx="9" cy="24" r="2.3" fill="#fff"/><circle cx="23" cy="24" r="2.3" fill="#fff"/>
-      </g>
+      <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#7C2CF5"/><stop offset=".4" stop-color="#D61FB0"/>
+        <stop offset=".7" stop-color="#FF5E5E"/><stop offset="1" stop-color="#FF9418"/>
+      </linearGradient></defs>
+      <rect width="${W}" height="${H}" fill="#FFFFFF"/>
+      <rect x="${PAD}" y="218" width="72" height="6" rx="3" fill="url(#g)"/>
     </svg>`,
   );
 
-  const brandAi = await text("AI", SANS, 40, INK);
-  const brand = await text("futurenama", SANS, 40, INK);
-  const meta = await text(line, MONO, 24, ACCENT);
-  const headline = await text(head, SANS, head.length > 60 ? 62 : 76, INK);
-  const foot = await text(
-    issue ? "Five stories · Why they matter · AI opportunities near you" : SITE.subPromise,
-    SANS,
-    26,
-    MUTED,
-  );
+  const logo = await sharp(logoSvg, { density: 300 }).resize({ height: LOGO_H }).png().toBuffer();
 
   return sharp(base)
     .composite([
-      { input: brandAi.data, left: PAD + 74, top: 72 },
-      { input: brand.data, left: PAD + 74 + brandAi.width, top: 72 },
-      { input: meta.data, left: PAD, top: 196 },
-      { input: headline.data, left: PAD, top: 244 },
-      { input: foot.data, left: PAD, top: H - 100 },
+      { input: logo, left: PAD, top: PAD },
+      { input: await text(line, BODY, 26, MUTED), left: PAD, top: 250 },
+      { input: await text(head, HEAD, head.length > 60 ? 56 : 70, INK), left: PAD, top: 300 },
+      { input: await text(foot, BODY, 24, MUTED), left: PAD, top: H - 90 },
     ])
-    .png({ compressionLevel: 9, palette: true })
+    .png({ compressionLevel: 9 })
     .toBuffer();
 }
 

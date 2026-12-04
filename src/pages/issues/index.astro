@@ -4,6 +4,7 @@ import IssueList from "../../components/IssueList.astro";
 import SubscribeBlock from "../../components/SubscribeBlock.astro";
 import { getIssues, type Issue } from "../../lib/issues";
 import { monthLabel } from "../../lib/dates";
+import { SITE } from "../../lib/site";
 
 const issues = await getIssues();
 const months = new Map<string, Issue[]>();
@@ -13,7 +14,7 @@ for (const issue of issues) {
 }
 ---
 
-<Base title="All issues" description="Every AIfuturenama daily AI briefing, grouped by month.">
+<Base title="All issues" description={`Every ${SITE.name} daily AI briefing, grouped by month.`}>
   <div class="wrap section">
     <div class="measure-center stack-lg">
       <header class="stack">
@@ -36,8 +37,8 @@ for (const issue of issues) {
           </section>
         ))
       }
-      {issues.length === 0 && <p class="muted">The first issue has not been filed yet.</p>}
+      {issues.length === 0 && <p class="muted">The first issue has not been published yet.</p>}
     </div>
   </div>
-  <SubscribeBlock heading="Do not rely on the archive" text="Get each issue the morning it is filed." />
+  <SubscribeBlock heading="Do not rely on the archive" text="Get each issue the morning it is published." />
 </Base>

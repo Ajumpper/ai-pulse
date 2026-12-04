@@ -1,5 +1,5 @@
 ---
-import Logo from "./Logo.astro";
+import Brand from "./Brand.astro";
 import { SITE, href } from "../lib/site";
 
 interface Props {
@@ -15,19 +15,18 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about
       !bare && (
         <div class="footer__grid">
           <div>
-            <a class="logo" href={href("/")}>
-              <Logo />
-            </a>
-            <p class="muted measure" style="max-width:26rem">
+            <Brand to={href("/")} />
+            <p class="muted" style="max-width:26rem">
               {SITE.promise} {SITE.subPromise}
             </p>
           </div>
-          <nav aria-label="Read">
-            <p class="meta">Read</p>
+          <nav aria-label="Read and watch">
+            <p class="meta">Read and watch</p>
             <ul role="list">
               <li><a href={href("/")}>Today's issue</a></li>
-              <li><a href={href("/issues/")}>All issues</a></li>
-              <li><a href={href("/opportunities/")}>Opportunities by city</a></li>
+              <li><a href={href("/issues/")}>Archive</a></li>
+              <li><a href={href("/opportunities/")}>Opportunities</a></li>
+              <li><a href={href("/movies/")}>AI Movies</a></li>
               <li><a href={href("/newsletter/")}>Subscribe by email</a></li>
               <li><a href={href("/rss.xml")}>RSS feed</a></li>
             </ul>
@@ -38,6 +37,7 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about
               <li><a href={href("/about/")}>About</a></li>
               <li><a href={SITE.xUrl} rel="noopener">X ({SITE.xHandle})</a></li>
               <li><a href={contact}>Contact</a></li>
+              <li><a href={href("/movies/submit/")}>Submit your film</a></li>
               <li><a href={href("/about/#work")}>Workshops and consulting</a></li>
             </ul>
           </nav>
@@ -45,7 +45,7 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about
       )
     }
     <p class:list={["meta", { footer__fine: !bare }]}>
-      {SITE.name} · Filed from {SITE.filedFrom} · {SITE.trust}
+      {SITE.name} · {SITE.trust}
     </p>
   </div>
 </footer>

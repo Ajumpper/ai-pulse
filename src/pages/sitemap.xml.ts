@@ -5,7 +5,7 @@ import { absolute } from "../lib/site";
 
 export const GET: APIRoute = async ({ site }) => {
   const issues = await getIssues();
-  const pages = ["/", "/newsletter/", "/issues/", "/opportunities/", "/about/"];
+  const pages = ["/", "/newsletter/", "/issues/", "/opportunities/", "/movies/", "/movies/submit/", "/about/"];
   const urls = [
     ...pages.map((p) => `<url><loc>${absolute(p, site)}</loc></url>`),
     ...issues.map(

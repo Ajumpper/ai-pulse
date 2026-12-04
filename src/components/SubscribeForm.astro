@@ -3,13 +3,13 @@
  * The one subscribe form used everywhere.
  *
  * Set PUBLIC_SUBSCRIBE_ACTION in .env to your email platform's form endpoint
- * and the form posts there (field name: "email", plus "source" and, on the
- * opportunities board, "city").
+ * and the form posts there (fields: "email", "source", and "interest" when
+ * the form sits in an empty filter state).
  *
  * DEMO MODE: while PUBLIC_SUBSCRIBE_ACTION is empty the form posts nowhere.
  * It validates, then shows the success state with a visible "demo" note so
  * nobody believes they have been subscribed. Behaviour lives in
- * src/scripts/site.js (initSubscribe).
+ * src/scripts/site.js (initForm).
  */
 import { SITE } from "../lib/site";
 
@@ -23,19 +23,19 @@ interface Props {
   trust?: string;
   successTitle?: string;
   successText?: string;
-  /** Adds a hidden "city" field (filled in by the opportunities board). */
-  withCity?: boolean;
+  /** Adds a hidden "interest" field (filled in by an empty filter state). */
+  withInterest?: boolean;
 }
 
 const {
   id,
   source = id,
   label = "Email address",
-  button = "Subscribe free",
+  button = "Switch me on",
   trust = SITE.trust,
-  successTitle = "You are subscribed.",
+  successTitle = "You are switched on.",
   successText = "The next briefing lands in your inbox tomorrow morning.",
-  withCity = false,
+  withInterest = false,
 } = Astro.props;
 
 const action = (import.meta.env.PUBLIC_SUBSCRIBE_ACTION as string | undefined) || "";
@@ -43,13 +43,7 @@ const demo = !action;
 ---
 
 <div class="subscribe">
-  <form
-    action={action || undefined}
-    method="post"
-    novalidate
-    data-subscribe
-    data-demo={demo ? "" : undefined}
-  >
+  <form action={action || undefined} method="post" novalidate data-form data-demo={demo ? "" : undefined}>
     <label class="subscribe__label meta" for={`${id}-email`}>{label}</label>
     <div class="subscribe__row">
       <input
@@ -62,18 +56,22 @@ const demo = !action;
         spellcheck="false"
         placeholder="you@example.com"
         required
-        aria-describedby={`${id}-error ${id}-trust`}
+        data-name="your email address"
+        aria-describedby={`${id}-email-error ${id}-trust`}
       />
-      <button class="btn" type="submit">{button}</button>
+      <button class="btn" type="submit">
+        <span class="switch" aria-hidden="true"></span>
+        {button}
+      </button>
     </div>
     <input type="hidden" name="source" value={source} />
-    {withCity && <input type="hidden" name="city" value="" />}
-    <p class="subscribe__error" id={`${id}-error`} role="alert" data-error></p>
+    {withInterest && <input type="hidden" name="interest" value="" />}
+    <p class="form-error" id={`${id}-email-error`} role="alert"></p>
     <p class="subscribe__trust meta" id={`${id}-trust`}>{trust}</p>
   </form>
 
-  <div class="subscribe__done" role="status" tabindex="-1" data-done hidden>
-    <span class="tick" aria-hidden="true"></span>
+  <div class="form-done" role="status" tabindex="-1" data-done hidden>
+    <span class="switch switch--on" aria-hidden="true"></span>
     <p>
       <strong>{successTitle}</strong>
       {successText}

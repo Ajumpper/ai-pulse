@@ -1,0 +1,16 @@
+{
+  "sample": true,
+  "title": "Chai at the Edge of the Galaxy",
+  "creator": "Sample Creator Four",
+  "creatorUrl": "https://example.com/sample-creator/sample-04-chai-at-the-edge",
+  "youtubeId": "SAMPLE",
+  "runtime": "2:55",
+  "tools": [
+    "Sample video model",
+    "Sample music tool"
+  ],
+  "genre": "Comedy",
+  "summary": "A tea stall owner negotiates prices with visitors from very far away.",
+  "addedDate": "2026-11-24",
+  "featured": false
+}
