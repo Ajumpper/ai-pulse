@@ -1,0 +1,12 @@
+{
+  "sample": true,
+  "title": "48-hour agent hackathon",
+  "org": "Sample Dev Community",
+  "city": "Bengaluru",
+  "type": "Hackathon",
+  "deadline": "2026-12-10",
+  "url": "https://example.com/sample-opportunity/sample-05-bengaluru-hackathon",
+  "summary": "Teams of up to four. Prizes for the best agent built on public data.",
+  "postedDate": "2026-12-01",
+  "featured": true
+}
