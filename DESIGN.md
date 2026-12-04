@@ -36,6 +36,8 @@ Rule: components use tokens. If you need a value that is not a token, add a toke
 | `--accent` | `#C2281B` | The one accent: buttons, kickers, active nav, NEW badges |
 | `--accent-deep` | `#9C1E13` | Button hover |
 | `--on-dark`, `--on-dark-muted` | `#FAFAF8`, `#B9B8B1` | Text on `--ink` |
+| `--accent-on-dark` | `#FF8F80` | Accent-coloured text on `--ink` (kickers, errors) |
+| `--fx-dot`, `--fx-hot` | `#A9A8A0`, `#FF6A57` | Hero particles, and particles near the pointer |
 
 All text pairs meet WCAG AA. `.band-dark` re-maps `--muted` and `--error` so components work on the dark band
 without changes. Do not add a second accent.
@@ -67,7 +69,12 @@ does not shift layout. Sizes run `--text-xs` to `--text-3xl`. Body is `--text-ba
 
 - **Top bar.** Dark strip with the city selector and a link to the board. Keeps opportunities visible on every page.
 - **Header.** Logo, four links, red Subscribe button. Sticky from 48rem.
-- **Hero.** Centred: kicker, promise, lede, subscribe form, trust line, then the social proof slot.
+- **Logo.** `Logo.astro`: a red tile holding an "A" drawn as three linked nodes, then the wordmark with "AI" in
+  bold. The same mark is the favicon and sits on share images. Do not recolour or redraw it per page.
+- **Hero.** `Hero.astro`, on a dark band: kicker, promise, lede, subscribe form, trust line, then the social proof
+  slot. Behind the copy a canvas of drifting particles and binary glyphs links up and reacts to the pointer
+  (`src/scripts/hero-fx.js`). It is decorative: masked to stay faint behind the text, ignores clicks, pauses off
+  screen, and draws a single still frame under `prefers-reduced-motion`.
 - **Section head.** `.section-head`: title on the left, optional `.meta` line under it, `.link-more` on the right.
 - **Kicker + headline.** A red mono `.kicker` (number and source, or type) sits above every headline.
 - **Lead story + side list.** `StoryItem variant="lead"` in 7 columns, `variant="row"` items in 5.
@@ -76,12 +83,13 @@ does not shift layout. Sizes run `--text-xs` to `--text-3xl`. Body is `--text-ba
 - **Opportunity card.** `OpportunityCard.astro`: type kicker, city, title, organisation, summary, then deadline,
   a "Closes in N days" badge and the source link.
 - **Badges.** `.badge` (red, for NEW), `.badge--quiet` (deadline countdown), `.badge--outline` (SAMPLE, DRAFT).
-- **Dark band.** `.band-dark` is used once per page, for the closing subscribe block.
-- **Motion.** One animation only: the subscribe success message rises in. `prefers-reduced-motion` switches it off.
+- **Dark band.** `.band-dark` is used for the hero and the closing subscribe block only.
+- **Motion.** Two things move: the hero canvas and the subscribe success message rising in. Both stop under
+  `prefers-reduced-motion`. Nothing else animates.
 
 ## Components
 
-`Header` `Footer` `CitySelector` `SubscribeForm` `SubscribeBlock` `Proof` `Cover` `StoryItem` `OpportunityCard`
+`Logo` `Hero` `Header` `Footer` `CitySelector` `SubscribeForm` `SubscribeBlock` `Proof` `Cover` `StoryItem` `OpportunityCard`
 `IssueList` `MediaStrip`, all in `src/components/`.
 
 - **SubscribeForm** is the only form. It reads `PUBLIC_SUBSCRIBE_ACTION`. When that is empty it runs in demo mode:

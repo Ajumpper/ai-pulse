@@ -17,6 +17,9 @@
   --accent-deep: #9c1e13; /* accent hover */
   --on-dark: #fafaf8; /* text on --ink */
   --on-dark-muted: #b9b8b1; /* meta text on --ink */
+  --accent-on-dark: #ff8f80; /* accent text on --ink (AA) */
+  --fx-dot: #a9a8a0; /* hero particles */
+  --fx-hot: #ff6a57; /* hero particles near the pointer */
   --error: var(--accent);
 
   /* Type */

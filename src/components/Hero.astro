@@ -1,0 +1,33 @@
+---
+// The subscribe hero, used on the home page and the newsletter landing page.
+// A canvas of drifting particles and binary glyphs sits behind the text and
+// reacts to the pointer (src/scripts/hero-fx.js). The canvas is decorative:
+// it is hidden from assistive tech, never intercepts clicks, and is masked
+// so it stays faint behind the copy and the form.
+import SubscribeForm from "./SubscribeForm.astro";
+import Proof from "./Proof.astro";
+import { SITE } from "../lib/site";
+
+interface Props {
+  formId: string;
+  source?: string;
+}
+const { formId, source = formId } = Astro.props;
+---
+
+<section class="hero band-dark" aria-labelledby="promise">
+  <canvas class="hero__fx" data-hero-fx aria-hidden="true"></canvas>
+  <div class="wrap hero__content">
+    <div class="hero__inner">
+      <p class="kicker">The daily AI briefing for India</p>
+      <h1 id="promise" class="title-hero">{SITE.promise}</h1>
+      <p class="lede">{SITE.subPromise}</p>
+      <SubscribeForm id={formId} source={source} label="Get the daily briefing by email" />
+      <Proof />
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../scripts/hero-fx.js";
+</script>

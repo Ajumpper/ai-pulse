@@ -1,5 +1,6 @@
 ---
 import CitySelector from "./CitySelector.astro";
+import Logo from "./Logo.astro";
 import { SITE, href } from "../lib/site";
 
 interface Props {
@@ -31,11 +32,11 @@ const links = [
     {
       bare ? (
         <span class="logo">
-          <b>AI</b>futurenama
+          <Logo />
         </span>
       ) : (
         <a class="logo" href={href("/")} aria-label={`${SITE.name} home`}>
-          <b>AI</b>futurenama
+          <Logo />
         </a>
       )
     }

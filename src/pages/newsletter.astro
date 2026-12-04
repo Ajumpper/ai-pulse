@@ -3,10 +3,9 @@
 // Rule: nothing on this page leads away from subscribing. No nav, no footer
 // links, and the issue preview carries no outbound links.
 import Base from "../layouts/Base.astro";
-import SubscribeForm from "../components/SubscribeForm.astro";
+import Hero from "../components/Hero.astro";
 import SubscribeBlock from "../components/SubscribeBlock.astro";
 import StoryItem from "../components/StoryItem.astro";
-import Proof from "../components/Proof.astro";
 import { getLatestIssue } from "../lib/issues";
 import { dateline } from "../lib/dates";
 import { SITE } from "../lib/site";
@@ -20,17 +19,7 @@ const benefits = [
 ---
 
 <Base title="The daily AI briefing, by email" description={SITE.description} bare>
-  <section class="hero" aria-labelledby="promise">
-    <div class="wrap">
-      <div class="hero__inner">
-        <p class="kicker">The daily AI briefing for India</p>
-        <h1 id="promise" class="title-hero">{SITE.promise}</h1>
-        <p class="lede">{SITE.subPromise}</p>
-        <SubscribeForm id="landing" source="newsletter-landing" label="Get the daily briefing by email" />
-        <Proof />
-      </div>
-    </div>
-  </section>
+  <Hero formId="landing" source="newsletter-landing" />
 
   <section class="wrap section" aria-label="What you get">
     <ul class="opps opps--grid" role="list">

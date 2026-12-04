@@ -1,16 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
-import SubscribeForm from "../components/SubscribeForm.astro";
+import Hero from "../components/Hero.astro";
 import SubscribeBlock from "../components/SubscribeBlock.astro";
 import StoryItem from "../components/StoryItem.astro";
 import OpportunityCard from "../components/OpportunityCard.astro";
 import MediaStrip from "../components/MediaStrip.astro";
 import IssueList from "../components/IssueList.astro";
-import Proof from "../components/Proof.astro";
 import { getIssues, storyId } from "../lib/issues";
 import { getOpportunities } from "../lib/opportunities";
 import { dateline } from "../lib/dates";
-import { SITE, DEFAULT_CITY, href } from "../lib/site";
+import { DEFAULT_CITY, href } from "../lib/site";
 
 const issues = await getIssues();
 const today = issues[0];
@@ -28,17 +27,7 @@ const visible = new Set([...local, ...remote].slice(0, NEAR_LIMIT).map((o) => o.
 ---
 
 <Base>
-  <section class="hero" aria-labelledby="promise">
-    <div class="wrap">
-      <div class="hero__inner">
-        <p class="kicker">The daily AI briefing for India</p>
-        <h1 id="promise" class="title-hero">{SITE.promise}</h1>
-        <p class="lede">{SITE.subPromise}</p>
-        <SubscribeForm id="hero" label="Get the daily briefing by email" />
-        <Proof />
-      </div>
-    </div>
-  </section>
+  <Hero formId="hero" />
 
   <section class="wrap section" aria-labelledby="today-h">
     <div class="section-head">

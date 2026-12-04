@@ -63,10 +63,10 @@
 }
 
 .logo {
-  display: inline-block;
-  padding-block: var(--s4);
-  font: 700 1.375rem / 1 var(--font-sans);
-  letter-spacing: -0.035em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: var(--s3);
   text-decoration: none;
   color: var(--ink);
 }
@@ -75,8 +75,18 @@
   color: var(--ink);
 }
 
-.logo b {
-  color: var(--accent);
+.logo__mark {
+  flex: none;
+  display: block;
+}
+
+.logo__word {
+  font: 500 1.3rem / 1 var(--font-sans);
+  letter-spacing: -0.03em;
+}
+
+.logo__word b {
+  font-weight: 700;
 }
 
 .header__cta {
@@ -208,9 +218,30 @@
 
 /* ---------- Hero ---------- */
 .hero {
-  padding-block: clamp(3rem, 9vw, 6rem);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 10vw, 7rem);
   text-align: center;
-  border-bottom: 1px solid var(--line);
+}
+
+/* Decorative canvas behind the copy. The mask keeps it faint in the middle,
+   where the text and form sit, and full strength towards the edges. */
+.hero__fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 50%, rgb(0 0 0 / 0.14) 45%, #000 100%);
+  mask-image: radial-gradient(ellipse 62% 72% at 50% 50%, rgb(0 0 0 / 0.14) 45%, #000 100%);
+}
+
+.hero__content {
+  position: relative;
+}
+
+.hero .lede {
+  color: var(--on-dark);
 }
 
 .hero__inner {
@@ -344,7 +375,11 @@
   background: var(--ink);
   color: var(--on-dark);
   --muted: var(--on-dark-muted);
-  --error: #ff9c8f;
+  --error: var(--accent-on-dark);
+}
+
+.band-dark .kicker {
+  color: var(--accent-on-dark);
 }
 
 .band-dark :focus-visible {
