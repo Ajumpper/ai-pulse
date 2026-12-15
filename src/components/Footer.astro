@@ -1,5 +1,5 @@
 ---
-import { SHOW_SAMPLES } from "../lib/samples";
+import { SHOW_DRAFTS } from "../lib/samples";
 import Brand from "./Brand.astro";
 import { SITE, href } from "../lib/site";
 import { getSections } from "../lib/sections";
@@ -42,7 +42,7 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about
               <li><a href={SITE.xUrl} rel="noopener">X ({SITE.xHandle})</a></li>
               <li><a href={contact}>Contact</a></li>
               <li><a href={href("/movies/submit/")}>Submit your film</a></li>
-              {SHOW_SAMPLES && <li><a href={href("/about/#work")}>Workshops and consulting</a></li>}
+              {SHOW_DRAFTS && <li><a href={href("/about/#work")}>Workshops and consulting</a></li>}
             </ul>
           </nav>
         </div>

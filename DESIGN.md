@@ -202,8 +202,10 @@ data arrives.
 Sample entries and draft notes show in `npm run dev` only. Public builds leave
 them out (`src/lib/samples.ts`), and links to a section with no real content
 disappear (`src/lib/sections.ts`). A section comes back as soon as it has one
-entry without `"sample": true`. Set `PUBLIC_SHOW_SAMPLES=true` to preview
-samples on a build.
+entry without `"sample": true`. For a demo, deploy with
+`vercel deploy --prod --build-env PUBLIC_SHOW_SAMPLES=true`: samples show with
+their tags, draft notes stay hidden and search engines are told not to index it.
+A plain `vercel deploy --prod` hides the samples again.
 
 ## Accessibility and performance
 

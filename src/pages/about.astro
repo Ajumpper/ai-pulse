@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import SubscribeBlock from "../components/SubscribeBlock.astro";
 import { SITE, OPP_TYPES, href } from "../lib/site";
 import { getSections } from "../lib/sections";
-import { SHOW_SAMPLES } from "../lib/samples";
+import { SHOW_DRAFTS } from "../lib/samples";
 
 const has = await getSections();
 const contactHref = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : SITE.xUrl;
@@ -25,7 +25,7 @@ const contactText = SITE.contactEmail || `${SITE.xHandle} on X`;
 
       <h2 id="who">Who runs it</h2>
       <p>{SITE.name} is an independent publication.</p>
-      {SHOW_SAMPLES && <>
+      {SHOW_DRAFTS && <>
       {/* DRAFT: to be written by the editor. Do not publish as is. */}
       <p class="card">
         <span class="tag tag--sample">Draft</span>
@@ -47,7 +47,7 @@ const contactText = SITE.contactEmail || `${SITE.xHandle} on X`;
         enough that is new. The text is drafted by an AI model that is only allowed to use the facts in the gathered
         sources.
       </p>
-      {SHOW_SAMPLES && <>
+      {SHOW_DRAFTS && <>
       <h3>Human review</h3>
       {/* DRAFT: describe the review that really happens. */}
       <p class="card">
@@ -94,7 +94,7 @@ const contactText = SITE.contactEmail || `${SITE.xHandle} on X`;
       </p>
       </>}
 
-      {SHOW_SAMPLES && <>
+      {SHOW_DRAFTS && <>
       <h2 id="work">Workshops and consulting</h2>
       {/* DRAFT: to be written by the editor. */}
       <p class="card">

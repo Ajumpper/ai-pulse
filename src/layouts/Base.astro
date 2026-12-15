@@ -6,6 +6,7 @@ import "../styles/components.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE, BRAND, href, absolute } from "../lib/site";
+import { DEMO_BUILD } from "../lib/samples";
 
 interface Props {
   title?: string;
@@ -58,7 +59,7 @@ const fonts = [
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || DEMO_BUILD) && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#FFFFFF" />
 
     <meta property="og:site_name" content={SITE.name} />
