@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { published } from "./samples";
 
 export type Film = CollectionEntry<"films">;
 
@@ -11,7 +12,7 @@ export function playable(film: Film): boolean {
 
 /** All films, newest first. */
 export async function getFilms(): Promise<Film[]> {
-  return (await getCollection("films")).sort(
+  return (await getCollection("films", published)).sort(
     (a, b) => b.data.addedDate.getTime() - a.data.addedDate.getTime(),
   );
 }

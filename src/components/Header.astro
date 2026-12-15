@@ -1,6 +1,7 @@
 ---
 import Brand from "./Brand.astro";
 import { href } from "../lib/site";
+import { getSections } from "../lib/sections";
 
 interface Props {
   bare?: boolean;
@@ -8,14 +9,15 @@ interface Props {
 const { bare = false } = Astro.props;
 
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
+const has = await getSections();
 const links = [
   { label: "Today", to: "/", match: (p: string) => p === "/" },
-  { label: "Opportunities", to: "/opportunities/", match: (p: string) => p.startsWith("/opportunities") },
-  { label: "AI Movies", to: "/movies/", match: (p: string) => p.startsWith("/movies") },
-  { label: "Learn", to: "/learn/", match: (p: string) => p.startsWith("/learn") },
+  { label: "Opportunities", show: has.opportunities, to: "/opportunities/", match: (p: string) => p.startsWith("/opportunities") },
+  { label: "AI Movies", show: has.movies, to: "/movies/", match: (p: string) => p.startsWith("/movies") },
+  { label: "Learn", show: has.learn, to: "/learn/", match: (p: string) => p.startsWith("/learn") },
   { label: "Archive", to: "/issues/", match: (p: string) => p.startsWith("/issues") || p.startsWith("/posts") },
   { label: "About", to: "/about/", match: (p: string) => p.startsWith("/about") },
-];
+].filter((l) => l.show !== false);
 ---
 
 <header class="header">

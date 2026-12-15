@@ -3,7 +3,9 @@ import Base from "../layouts/Base.astro";
 import IssueList from "../components/IssueList.astro";
 import { getIssues } from "../lib/issues";
 import { href } from "../lib/site";
+import { getSections } from "../lib/sections";
 
+const has = await getSections();
 const recent = (await getIssues()).slice(0, 3);
 ---
 
@@ -18,8 +20,7 @@ const recent = (await getIssues()).slice(0, 3);
           <a class="btn" href={href("/")}>Read today's issue</a>
         </p>
         <p>
-          Or go to <a href={href("/issues/")}>all issues</a>, the
-          <a href={href("/opportunities/")}>opportunities board</a> or <a href={href("/movies/")}>AI Movies</a>.
+          Or go to <a href={href("/issues/")}>all issues</a>{has.opportunities && <>, the <a href={href("/opportunities/")}>opportunities board</a></>}{has.movies && <>, or <a href={href("/movies/")}>AI Movies</a></>}.
         </p>
       </header>
       {

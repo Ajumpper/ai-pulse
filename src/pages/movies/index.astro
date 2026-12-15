@@ -5,8 +5,10 @@ import TypeFilter from "../../components/TypeFilter.astro";
 import SubscribeBlock from "../../components/SubscribeBlock.astro";
 import { getFilms, featuredFilm } from "../../lib/films";
 import { SITE, href } from "../../lib/site";
+import { getSections } from "../../lib/sections";
 
 const films = await getFilms();
+const has = await getSections();
 const feature = featuredFilm(films);
 const hasSamples = films.some((f) => f.data.sample);
 
@@ -19,6 +21,7 @@ const options = [...genres, ...tools].map((v) => ({ value: v, label: v }));
 
 <Base
   title="AI Movies"
+  noindex={!has.movies}
   description="A film of the week and the best AI short films, each credited to its maker with a link to their channel."
 >
   <noscript slot="head">
@@ -48,8 +51,8 @@ const options = [...genres, ...tools].map((v) => ({ value: v, label: v }));
         }
         <p class="link-list">
           <a class="btn" href={href("/movies/submit/")}>Submit your film</a>
-          <a class="btn btn--ghost" href={href("/opportunities/?type=Filmmaking")}>Filmmaking opportunities</a>
-          <a class="btn btn--ghost" href={href(SITE.learnFilmmakingPath)}>Learn AI filmmaking</a>
+          {has.filmmaking && <a class="btn btn--ghost" href={href("/opportunities/?type=Filmmaking")}>Filmmaking opportunities</a>}
+          {has.learnFilmmaking && <a class="btn btn--ghost" href={href(SITE.learnFilmmakingPath)}>Learn AI filmmaking</a>}
         </p>
       </header>
       <div class="col-7">

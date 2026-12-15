@@ -1,11 +1,12 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { published } from "./samples";
 import { dateKey } from "./dates";
 
 export type Opportunity = CollectionEntry<"opportunities">;
 
 /** All opportunities, soonest deadline first. */
 export async function getOpportunities(): Promise<Opportunity[]> {
-  return (await getCollection("opportunities")).sort(
+  return (await getCollection("opportunities", published)).sort(
     (a, b) => a.data.deadline.getTime() - b.data.deadline.getTime(),
   );
 }

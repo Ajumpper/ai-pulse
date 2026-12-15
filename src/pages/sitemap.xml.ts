@@ -2,19 +2,21 @@
 import type { APIRoute } from "astro";
 import { getIssues } from "../lib/issues";
 import { getCourses, coursePath, lessonPath } from "../lib/learn";
+import { getSections } from "../lib/sections";
 import { absolute } from "../lib/site";
 
 export const GET: APIRoute = async ({ site }) => {
   const issues = await getIssues();
+  const has = await getSections();
   const courses = await getCourses();
   const pages = [
     "/",
     "/newsletter/",
     "/issues/",
-    "/opportunities/",
-    "/movies/",
+    ...(has.opportunities ? ["/opportunities/"] : []),
+    ...(has.movies ? ["/movies/"] : []),
     "/movies/submit/",
-    "/learn/",
+    ...(has.learn ? ["/learn/"] : []),
     ...courses.flatMap((c) => [coursePath(c), ...c.lessons.map(lessonPath)]),
     "/about/",
   ];

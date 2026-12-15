@@ -2,7 +2,10 @@
 import Base from "../layouts/Base.astro";
 import SubscribeBlock from "../components/SubscribeBlock.astro";
 import { SITE, OPP_TYPES, href } from "../lib/site";
+import { getSections } from "../lib/sections";
+import { SHOW_SAMPLES } from "../lib/samples";
 
+const has = await getSections();
 const contactHref = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : SITE.xUrl;
 const contactText = SITE.contactEmail || `${SITE.xHandle} on X`;
 ---
@@ -22,12 +25,14 @@ const contactText = SITE.contactEmail || `${SITE.xHandle} on X`;
 
       <h2 id="who">Who runs it</h2>
       <p>{SITE.name} is an independent publication.</p>
-      <!-- DRAFT: to be written by the editor. Do not publish as is. -->
+      {SHOW_SAMPLES && <>
+      {/* DRAFT: to be written by the editor. Do not publish as is. */}
       <p class="card">
         <span class="tag tag--sample">Draft</span>
         <br />
         To be written by the editor: your name, one or two lines on your background, and why you started this.
       </p>
+      </>}
 
       <h2 id="how">How stories are chosen</h2>
       <h3>Sources</h3>
@@ -42,13 +47,15 @@ const contactText = SITE.contactEmail || `${SITE.xHandle} on X`;
         enough that is new. The text is drafted by an AI model that is only allowed to use the facts in the gathered
         sources.
       </p>
+      {SHOW_SAMPLES && <>
       <h3>Human review</h3>
-      <!-- DRAFT: describe the review that really happens. -->
+      {/* DRAFT: describe the review that really happens. */}
       <p class="card">
         <span class="tag tag--sample">Draft</span>
         <br />
         To be confirmed by the editor: who reads each issue before it goes out, and what they check.
       </p>
+      </>}
       <h3>Corrections</h3>
       <p>
         If something here is wrong, tell us at <a href={contactHref}>{contactText}</a>. Corrections are made on the
@@ -79,20 +86,24 @@ const contactText = SITE.contactEmail || `${SITE.xHandle} on X`;
         >.
       </p>
 
+      {has.learn && <>
       <h2 id="learn">Free courses</h2>
       <p>
         Every course and lesson in <a href={href("/learn/")}>Learn</a> is free, with no sign-up and no payment. Your
         progress is saved in your own browser and is never sent to us.
       </p>
+      </>}
 
+      {SHOW_SAMPLES && <>
       <h2 id="work">Workshops and consulting</h2>
-      <!-- DRAFT: to be written by the editor. -->
+      {/* DRAFT: to be written by the editor. */}
       <p class="card">
         <span class="tag tag--sample">Draft</span>
         <br />
         To be written by the editor: what you offer (including AI filmmaking training), who it is for, and how to
         enquire.
       </p>
+      </>}
 
       <h2 id="contact">Contact</h2>
       <p>

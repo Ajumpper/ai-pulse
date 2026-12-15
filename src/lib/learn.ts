@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { published } from "./samples";
 
 export type Lesson = CollectionEntry<"lessons">;
 export interface Course {
@@ -17,7 +18,10 @@ export const lessonPath = (lesson: Lesson) => `/learn/${courseOf(lesson)}/${less
 
 /** All courses in their set order, each with its lessons in order. */
 export async function getCourses(): Promise<Course[]> {
-  const [courses, lessons] = await Promise.all([getCollection("courses"), getCollection("lessons")]);
+  const [courses, lessons] = await Promise.all([
+    getCollection("courses", published),
+    getCollection("lessons", published),
+  ]);
   return courses
     .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
     .map((entry) => {

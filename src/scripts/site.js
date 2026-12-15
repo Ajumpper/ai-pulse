@@ -112,7 +112,7 @@ function initForm(form) {
 
   const succeed = () => {
     // The switch in the button slides to "on", then the confirmation appears.
-    button.classList.add("is-on");
+    if (!form.hasAttribute("data-not-open")) button.classList.add("is-on");
     setTimeout(
       () => {
         form.hidden = true;

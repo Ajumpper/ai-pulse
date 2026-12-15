@@ -10,9 +10,11 @@
  */
 import Base from "../../layouts/Base.astro";
 import { href } from "../../lib/site";
+import { SHOW_SAMPLES } from "../../lib/samples";
 
 const action = (import.meta.env.PUBLIC_SUBSCRIBE_ACTION as string | undefined) || "";
 const demo = !action;
+const notOpen = demo && !SHOW_SAMPLES;
 
 const fields = [
   { id: "film-name", name: "name", label: "Your name", type: "text", auto: "name", required: true, what: "your name" },
@@ -68,7 +70,7 @@ const fields = [
       </header>
 
       <div class="card">
-        <form action={action || undefined} method="post" novalidate data-form data-demo={demo ? "" : undefined}>
+        <form action={action || undefined} method="post" novalidate data-form data-demo={demo ? "" : undefined} data-not-open={notOpen ? "" : undefined}>
           {
             fields.map((f) => (
               <div class="field">
@@ -106,12 +108,14 @@ const fields = [
         </form>
 
         <div class="form-done" role="status" tabindex="-1" data-done hidden>
-          <span class="switch switch--on" aria-hidden="true" />
+          {!notOpen && <span class="switch switch--on" aria-hidden="true" />}
           <p>
-            <strong>Thank you. </strong>
-            We watch every film that is sent in and will email you if we feature yours.
+            <strong>{notOpen ? "Submissions are not open yet. " : "Thank you. "}</strong>
+            {notOpen
+              ? "Nothing was sent or saved. Please come back soon."
+              : "We watch every film that is sent in and will email you if we feature yours."}
             {
-              demo && (
+              demo && !notOpen && (
                 <span class="muted">
                   <br />
                   Demo mode: submissions are not connected yet, so nothing was sent or saved.

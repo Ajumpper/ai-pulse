@@ -10,6 +10,7 @@ import { getOpportunities, topOpportunities } from "../lib/opportunities";
 import { getFilms, featuredFilm, playable } from "../lib/films";
 import CourseCard from "../components/CourseCard.astro";
 import { getCourses } from "../lib/learn";
+import { getSections } from "../lib/sections";
 import { SITE, OPP_TYPES, href } from "../lib/site";
 
 const opps = topOpportunities(await getOpportunities(), 4);
@@ -19,12 +20,13 @@ const feature = featuredFilm(films);
 const shorts = films.filter((f) => f !== feature).slice(0, 4);
 
 const courses = (await getCourses()).slice(0, 4);
+const has = await getSections();
 ---
 
 <Base>
   <Hero formId="hero" />
 
-  <section class="wrap section" aria-labelledby="opps-h">
+  {has.opportunities && <section class="wrap section" aria-labelledby="opps-h">
     <div class="section-head">
       <div>
         <span class="bar"></span>
@@ -44,9 +46,9 @@ const courses = (await getCourses()).slice(0, 4);
         <p class="muted">No opportunities are listed yet.</p>
       )
     }
-  </section>
+  </section>}
 
-  <section class="band-dark section" aria-labelledby="movies-h">
+  {has.movies && <section class="band-dark section" aria-labelledby="movies-h">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -109,12 +111,12 @@ const courses = (await getCourses()).slice(0, 4);
         )
       }
       <p class="link-list">
-        <a class="btn" href={href("/opportunities/?type=Filmmaking")}>Filmmaking opportunities</a>
+        {has.filmmaking && <a class="btn" href={href("/opportunities/?type=Filmmaking")}>Filmmaking opportunities</a>}
         <a class="btn btn--ghost" href={href("/movies/submit/")}>Submit your film</a>
-        <a class="btn btn--ghost" href={href(SITE.learnFilmmakingPath)}>Learn AI filmmaking</a>
+        {has.learnFilmmaking && <a class="btn btn--ghost" href={href(SITE.learnFilmmakingPath)}>Learn AI filmmaking</a>}
       </p>
     </div>
-  </section>
+  </section>}
 
   {
     courses.length > 0 && (

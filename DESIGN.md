@@ -197,6 +197,14 @@ Entries with `"sample": true` are placeholders. They carry a Sample tag, and
 sample films show a placeholder instead of a player. Delete them when real
 data arrives.
 
+## Sample content and publishing
+
+Sample entries and draft notes show in `npm run dev` only. Public builds leave
+them out (`src/lib/samples.ts`), and links to a section with no real content
+disappear (`src/lib/sections.ts`). A section comes back as soon as it has one
+entry without `"sample": true`. Set `PUBLIC_SHOW_SAMPLES=true` to preview
+samples on a build.
+
 ## Accessibility and performance
 
 - Semantic HTML, one `h1` per page, a skip link, visible focus rings.

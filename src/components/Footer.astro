@@ -1,11 +1,14 @@
 ---
+import { SHOW_SAMPLES } from "../lib/samples";
 import Brand from "./Brand.astro";
 import { SITE, href } from "../lib/site";
+import { getSections } from "../lib/sections";
 
 interface Props {
   bare?: boolean;
 }
 const { bare = false } = Astro.props;
+const has = await getSections();
 const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about/#contact");
 ---
 
@@ -25,9 +28,9 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about
             <ul role="list">
               <li><a href={href("/")}>Today's issue</a></li>
               <li><a href={href("/issues/")}>Archive</a></li>
-              <li><a href={href("/opportunities/")}>Opportunities</a></li>
-              <li><a href={href("/movies/")}>AI Movies</a></li>
-              <li><a href={href("/learn/")}>Free courses</a></li>
+              {has.opportunities && <li><a href={href("/opportunities/")}>Opportunities</a></li>}
+              {has.movies && <li><a href={href("/movies/")}>AI Movies</a></li>}
+              {has.learn && <li><a href={href("/learn/")}>Free courses</a></li>}
               <li><a href={href("/newsletter/")}>Subscribe by email</a></li>
               <li><a href={href("/rss.xml")}>RSS feed</a></li>
             </ul>
@@ -39,7 +42,7 @@ const contact = SITE.contactEmail ? `mailto:${SITE.contactEmail}` : href("/about
               <li><a href={SITE.xUrl} rel="noopener">X ({SITE.xHandle})</a></li>
               <li><a href={contact}>Contact</a></li>
               <li><a href={href("/movies/submit/")}>Submit your film</a></li>
-              <li><a href={href("/about/#work")}>Workshops and consulting</a></li>
+              {SHOW_SAMPLES && <li><a href={href("/about/#work")}>Workshops and consulting</a></li>}
             </ul>
           </nav>
         </div>

@@ -12,6 +12,7 @@
  * src/scripts/site.js (initForm).
  */
 import { SITE } from "../lib/site";
+import { SHOW_SAMPLES } from "../lib/samples";
 
 interface Props {
   /** Unique per page: used for label and error ids. */
@@ -40,10 +41,12 @@ const {
 
 const action = (import.meta.env.PUBLIC_SUBSCRIBE_ACTION as string | undefined) || "";
 const demo = !action;
+// On a public site without a connected platform, never claim the sign-up worked.
+const notOpen = demo && !SHOW_SAMPLES;
 ---
 
 <div class="subscribe">
-  <form action={action || undefined} method="post" novalidate data-form data-demo={demo ? "" : undefined}>
+  <form action={action || undefined} method="post" novalidate data-form data-demo={demo ? "" : undefined} data-not-open={notOpen ? "" : undefined}>
     <label class="subscribe__label meta" for={`${id}-email`}>{label}</label>
     <div class="subscribe__row">
       <input
@@ -71,12 +74,12 @@ const demo = !action;
   </form>
 
   <div class="form-done" role="status" tabindex="-1" data-done hidden>
-    <span class="switch switch--on" aria-hidden="true"></span>
+    {!notOpen && <span class="switch switch--on" aria-hidden="true" />}
     <p>
-      <strong>{successTitle}</strong>
-      {successText}
+      <strong>{notOpen ? "Sign-ups are not open yet." : successTitle}</strong>
+      {notOpen ? "Your address was not saved. Please come back soon." : successText}
       {
-        demo && (
+        demo && !notOpen && (
           <span class="muted">
             <br />
             Demo mode: sign-ups are not connected yet, so your address was not saved.
